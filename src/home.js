@@ -15,7 +15,7 @@ async function main() {
       const project = await (await fetch(new URL(`../data/projects/${featured.slug}/shell.json`, import.meta.url))).json();
       drawPlate(project);
       const hero = document.getElementById('heroTour');
-      if (hero) hero.href = `/tour.html?project=${encodeURIComponent(featured.slug)}`;
+      if (hero) hero.href = `./tour.html?project=${encodeURIComponent(featured.slug)}`;
     } catch {
       /* the static hero copy stands without the drawing */
     }
@@ -80,7 +80,7 @@ function renderFeatured(registry) {
   for (const item of picks) {
     const card = document.createElement(item.tour ? 'a' : 'div');
     card.className = 'work-card';
-    if (item.tour) card.href = `/tour.html?project=${encodeURIComponent(item.slug)}`;
+    if (item.tour) card.href = `./tour.html?project=${encodeURIComponent(item.slug)}`;
     const meta = document.createElement('p');
     meta.className = 'meta';
     meta.textContent = `${item.area} · ${item.status}`;

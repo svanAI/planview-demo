@@ -100,7 +100,7 @@ async function main() {
     if (item.tour) {
       const open = document.createElement('a');
       open.className = 'cta';
-      open.href = `/tour.html?project=${encodeURIComponent(item.slug)}`;
+      open.href = `./tour.html?project=${encodeURIComponent(item.slug)}`;
       open.textContent = 'Open tour';
       actions.append(open);
     } else {

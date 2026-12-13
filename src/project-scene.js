@@ -305,53 +305,90 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     const depth = (Math.abs(Math.sin(az)) * spanX + Math.abs(Math.cos(az)) * spanZ) * Math.sin(el) + extra;
     return Math.max(4, Math.max(width / (2 * Math.tan(hFov / 2)), depth / (2 * Math.tan(vFov / 2))) * margin);
   }
+
+  /**
+   * Frame an axis-aligned box exactly: project its eight corners onto the
+   * camera's right/up axes, then choose the distance that keeps every corner
+   * inside the frustum. The old span approximation under-estimated tall,
+   * rotated towers and clipped their base on a phone.
+   */
+  function fitBoxView(box, az, el, margin = 1.08) {
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const dir = new THREE.Vector3(
+      Math.sin(az) * Math.cos(el),
+      Math.sin(el),
+      Math.cos(az) * Math.cos(el),
+    );
+    const forward = dir.clone().negate();
+    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0));
+    if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+    else right.normalize();
+    const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+    const vFov = (FOV * Math.PI) / 180;
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * (camera.aspect || 1));
+    let maxX = 0;
+    let maxY = 0;
+    let maxZ = 0;
+    for (const sx of [-0.5, 0.5]) {
+      for (const sy of [-0.5, 0.5]) {
+        for (const sz of [-0.5, 0.5]) {
+          const corner = new THREE.Vector3(size.x * sx, size.y * sy, size.z * sz);
+          maxX = Math.max(maxX, Math.abs(corner.dot(right)));
+          maxY = Math.max(maxY, Math.abs(corner.dot(up)));
+          maxZ = Math.max(maxZ, corner.dot(dir));
+        }
+      }
+    }
+    const dist = Math.max(maxX / Math.tan(hFov / 2), maxY / Math.tan(vFov / 2)) + maxZ;
+    return { target: center, az, el, dist: Math.max(4, dist * margin) };
+  }
+
   function buildingView() {
-    const az = -0.8;
-    const el = 0.4;
-    return {
-      target: new THREE.Vector3(plateW / 2, totalH * 0.45, plateD / 2),
-      az,
-      el,
-      dist: framing(plateW, plateD, az, el, 1.12, totalH * 0.9),
-    };
+    return fitBoxView(
+      new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(plateW, totalH, plateD)),
+      -0.8,
+      0.4,
+      1.08,
+    );
   }
   function floorView(floor) {
-    const az = -0.45;
-    const el = 1.2;
-    return {
-      target: new THREE.Vector3(plateW / 2, floor * floorH + 0.3, plateD / 2),
-      az,
-      el,
-      dist: framing(plateW, plateD, az, el, 1.05, 2),
-    };
+    const y = floor * floorH;
+    return fitBoxView(
+      new THREE.Box3(new THREE.Vector3(0, y, 0), new THREE.Vector3(plateW, y + floorH, plateD)),
+      -0.45,
+      1.2,
+      1.06,
+    );
   }
   function flatView(flat, floor) {
     const l = flat.layout;
-    const az = -0.5;
-    const el = 1.0;
-    return {
-      target: new THREE.Vector3(
-        mmToMeters(l.x + l.width / 2),
-        floor * floorH + 0.8,
-        mmToMeters(l.y + l.depth / 2),
+    const y = floor * floorH;
+    return fitBoxView(
+      new THREE.Box3(
+        new THREE.Vector3(mmToMeters(l.x), y, mmToMeters(l.y)),
+        new THREE.Vector3(mmToMeters(l.x + l.width), y + floorH, mmToMeters(l.y + l.depth)),
       ),
-      az,
-      el,
-      dist: framing(mmToMeters(l.width), mmToMeters(l.depth), az, el, 1.35, 3),
-    };
+      -0.5,
+      1.0,
+      1.1,
+    );
   }
   function roomView(room, flat, floor) {
     const l = flat.layout;
-    return {
-      target: new THREE.Vector3(
-        mmToMeters(l.x + room.rect.x + room.rect.width / 2),
-        floor * floorH + 0.9,
-        mmToMeters(l.y + room.rect.y + room.rect.height / 2),
+    return fitBoxView(
+      new THREE.Box3(
+        new THREE.Vector3(mmToMeters(l.x + room.rect.x), floor * floorH, mmToMeters(l.y + room.rect.y)),
+        new THREE.Vector3(
+          mmToMeters(l.x + room.rect.x + room.rect.width),
+          floor * floorH + 2.4,
+          mmToMeters(l.y + room.rect.y + room.rect.height),
+        ),
       ),
-      az: -0.45,
-      el: 1.05,
-      dist: 4.2,
-    };
+      -0.45,
+      1.05,
+      1.12,
+    );
   }
 
   function flyTo(view, duration = 650) {
