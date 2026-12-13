@@ -83,7 +83,7 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
 
   // Ground + context
   const ground = new THREE.Mesh(
-    new THREE.BoxGeometry(plateW + 70, 0.2, plateD + 70),
+    new THREE.BoxGeometry(plateW + 14, 0.2, plateD + 14),
     mat(0xe7e0d2, { roughness: 1 }),
   );
   ground.position.set(plateW / 2, -0.2, plateD / 2);
