@@ -24,12 +24,19 @@
   grid-template-rows: minmax(0, 1fr) auto;
   background: var(--paper);
 }
+.poster-plan,
+.poster-photo-wrap {
+  grid-row: 1;
+  grid-column: 1;
+  min-height: 0;
+}
 .poster-plan {
   display: grid;
   place-items: center;
   padding: 18px 18px 0;
-  min-height: 0;
 }
+.poster-photo-wrap { display: grid; place-items: stretch; background: #e9e2d4; }
+.poster-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .poster-plan svg { width: 100%; height: 100%; max-height: 100%; display: block; }
 .poster-plate { fill: #fffdf9; stroke: var(--line-strong); stroke-width: 1.5; }
 .poster-flat { fill: #f3ecdd; stroke: var(--ink-soft); stroke-width: 1.2; }
@@ -62,10 +69,10 @@
 }
 .poster-meta { margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
 .poster-copy .fine, .poster-meta { text-wrap: pretty; }
-.poster-cta { width: 100%; min-height: 48px; font-size: 15px; }
+.poster-cta { flex: 0 0 auto; width: 100%; min-height: 48px; font-size: 15px; }
 .poster-copy .fine { margin-top: 10px; }
 
-.tour-layer, .project-plan-layer { position: absolute; inset: 0; }
+.tour-layer, .project-plan-layer { position: absolute; top: 0; left: 0; right: 0; bottom: var(--tour-bottom-inset, 0px); }
 .tour-layer { z-index: 2; }
 .tour-layer canvas { display: block; width: 100%; height: 100%; }
 .project-plan-layer { z-index: 2; display: grid; place-items: center; padding: 10px; background: #f1ece2; }
@@ -280,4 +287,8 @@
   .room-chip { min-height: 44px; padding: 9px 12px; }
   .pill.small { min-height: 44px; }
   .icon-btn.small { width: 44px; height: 44px; }
+}
+
+.tour-layer {
+  background: linear-gradient(180deg, #dfe8f0 0%, #f4eee3 58%, #efe7d8 100%);
 }

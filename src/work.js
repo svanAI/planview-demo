@@ -4,11 +4,16 @@
 const dataUrl = (path) => new URL(`../${path.replace(/^\/+/, '')}`, import.meta.url).href;
 
 const IMAGES = {
-  'srk-river-front': '/data/captures/projects/srk-river-front/floor-plans.jpg',
-  'jubilee-shubha-tulasi': '/data/captures/projects/jubilee-shubha-tulasi/floor-plans.jpg',
-  'pristinia-2bhk': '/data/captures/rajapushpa-pristinia-2bhk.jpg',
-  'vasavi-crown-east': '/data/captures/projects/vasavi-crown-east/2bhk-1235.jpg',
-  'csr-ashvattha': '/data/captures/projects/csr-ashvattha/3bhk-1855.jpg',
+  'srk-river-front': '/data/posters/srk-river-front-hero.jpg',
+  'jubilee-shubha-tulasi': '/data/posters/jubilee-shubha-tulasi-hero.jpg',
+  'pristinia-2bhk': '/data/posters/pristinia-2bhk-hero.jpg',
+  'aishwarya-varamala': '/data/posters/aishwarya-varamala-hero.jpg',
+  'ramky-one-genext': '/data/posters/ramky-one-genext-hero.jpg',
+  'csr-ashvattha': '/data/posters/csr-ashvattha-hero.jpg',
+  'vasavi-metropolis': '/data/posters/vasavi-metropolis-hero.jpg',
+  'vasavi-crown-east': '/data/posters/vasavi-crown-east-hero.jpg',
+  'sathvais-ashok-jubilant': '/data/posters/sathvais-ashok-jubilant-hero.jpg',
+  'megha-sreevenam': '/data/posters/megha-sreevenam-hero.jpg',
 };
 
 async function main() {

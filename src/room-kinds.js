@@ -27,12 +27,12 @@ export const KIND_FILL_2D = {
 
 /** Floor tints for the 3D tour. */
 export const FLOOR_COLOR_3D = {
-  living: 0xe6d3b2,
-  dining: 0xe7d8bd,
-  kitchen: 0xe2d6c0,
-  bedroom: 0xe9dcc4,
-  bath: 0xdde3e1,
-  balcony: 0xccd0c0,
-  utility: 0xe4ddcd,
-  corridor: 0xe6dabf,
+  living: 0xd8bd96,
+  dining: 0xd2b58b,
+  kitchen: 0xcfd1c9,
+  bedroom: 0xc7a273,
+  bath: 0xd6dedb,
+  balcony: 0xb8b6a6,
+  utility: 0xd0ccc0,
+  corridor: 0xd6bf9e,
 };

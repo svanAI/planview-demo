@@ -3,6 +3,7 @@
 // no GLB downloads; nothing renders until the buyer opens 3D.
 
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mmToMeters } from '@planview/spec';
 import { buildFlatGroup } from './scene.js';
 import { clamp } from './util.js';
@@ -43,23 +44,31 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
   const northDeg = project.focus?.northDeg ?? 0;
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = DAY.exposure;
+  renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // Static scene: the sun and tower do not move per frame, so redraw the
+  // shadow map only when light or visibility changes.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.domElement.style.touchAction = 'none';
   renderer.domElement.setAttribute('aria-label', '3D tour of the project. Drag to look around, pinch to zoom.');
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(DAY.background);
+  scene.background = null;
+  const siteFog = new THREE.Fog(0xe9e2d4, 140, 700);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 500);
 
   const hemi = new THREE.HemisphereLight(DAY.hemiSky, DAY.hemiGround, DAY.hemiIntensity);
   scene.add(hemi);
+  const interiorFill = new THREE.AmbientLight(0xffefd8, 0);
+  scene.add(interiorFill);
   const sun = new THREE.DirectionalLight(DAY.sunColor, DAY.sunIntensity);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -81,14 +90,92 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     };
   })();
 
-  // Ground + context
-  const ground = new THREE.Mesh(
-    new THREE.BoxGeometry(plateW + 14, 0.2, plateD + 14),
+  // Site: a small plinth under the tower for interior modes, and the street
+  // context (road, footpath, trees, neighbours, cars) for Building/Nearby.
+  const plinth = new THREE.Mesh(
+    new THREE.BoxGeometry(plateW + 8, 0.2, plateD + 8),
     mat(0xe7e0d2, { roughness: 1 }),
   );
-  ground.position.set(plateW / 2, -0.2, plateD / 2);
-  ground.receiveShadow = true;
-  scene.add(ground);
+  plinth.position.set(plateW / 2, -0.2, plateD / 2);
+  plinth.receiveShadow = true;
+  scene.add(plinth);
+
+  const siteGroup = new THREE.Group();
+  const siteGround = new THREE.Mesh(
+    new THREE.BoxGeometry(plateW + 60, 0.2, plateD + 70),
+    mat(0xe2dacb, { roughness: 1 }),
+  );
+  siteGround.position.set(plateW / 2, -0.24, plateD / 2 + 12);
+  siteGround.receiveShadow = true;
+  siteGroup.add(siteGround);
+
+  const road = new THREE.Mesh(new THREE.BoxGeometry(plateW + 60, 0.03, 9), mat(0x6c6963, { roughness: 1 }));
+  road.position.set(plateW / 2, -0.07, plateD + 16);
+  road.receiveShadow = true;
+  siteGroup.add(road);
+  for (let i = 0; i < 9; i += 1) {
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.02, 0.12), mat(0xe9e2d4, { roughness: 1 }));
+    dash.position.set(plateW / 2 - (plateW + 40) / 2 + 3 + i * 5.5, -0.045, plateD + 16);
+    siteGroup.add(dash);
+  }
+  const footpath = new THREE.Mesh(new THREE.BoxGeometry(plateW + 60, 0.12, 3.2), mat(0xd7ccba, { roughness: 1 }));
+  footpath.position.set(plateW / 2, -0.04, plateD + 9);
+  footpath.receiveShadow = true;
+  siteGroup.add(footpath);
+
+  const tree = (x, z, scale = 1) => {
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, 2.2 * scale, 6), mat(0x7a5a3a));
+    trunk.position.set(x, 1.1 * scale, z);
+    trunk.castShadow = true;
+    siteGroup.add(trunk);
+    const leaf = mat(0x4f7a3c, { roughness: 1 });
+    for (const [dx, dy, dz, r] of [[0, 2.7, 0, 1.25], [-0.55, 2.2, 0.2, 0.85], [0.55, 2.3, -0.2, 0.9]]) {
+      const canopy = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 0), leaf);
+      canopy.position.set(x + dx * scale, dy * scale, z + dz * scale);
+      canopy.castShadow = true;
+      siteGroup.add(canopy);
+    }
+  };
+  const treeSpots = [0.08, 0.32, 0.62, 0.88];
+  treeSpots.forEach((fraction) => tree(plateW * fraction, plateD + 5.6));
+
+  const neighbour = (x, z, w, h, d, color) => {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, { roughness: 1 }));
+    body.position.set(x, h / 2, z);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    siteGroup.add(body);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.3, d + 0.3), mat(0xcfc4b2, { roughness: 1 }));
+    roof.position.set(x, h + 0.15, z);
+    siteGroup.add(roof);
+    for (let row = 0; row < Math.floor(h / 3); row += 1) {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.78, 1.05, 0.05), mat(0x5c6568, { roughness: 0.5 }));
+      strip.position.set(x, 1.9 + row * 3, z - d / 2 - 0.03);
+      siteGroup.add(strip);
+    }
+  };
+  neighbour(plateW * 0.12, plateD + 32, 13, 11, 10, 0xd7ccba);
+  neighbour(plateW * 0.52, plateD + 34, 16, 16, 11, 0xcfc5b4);
+  neighbour(plateW * 0.88, plateD + 31, 11, 8, 9, 0xdcd2c1);
+
+  const car = (x, z, color, scale = 1) => {
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.8 * scale, 0.55 * scale, 4.1 * scale), mat(color, { roughness: 0.5, metalness: 0.2 }));
+    body.position.set(x, 0.42 * scale, z);
+    body.castShadow = true;
+    siteGroup.add(body);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.55 * scale, 0.5 * scale, 2.1 * scale), mat(0x33454a, { roughness: 0.2, metalness: 0.3 }));
+    cabin.position.set(x, 0.9 * scale, z - 0.2 * scale);
+    siteGroup.add(cabin);
+  };
+  car(plateW * 0.28, plateD + 17.5, 0xdfe3e2);
+  car(plateW * 0.72, plateD + 14.5, 0x9c3c34);
+  const auto = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.25, 2.3), mat(0xe0b23a, { roughness: 0.6 }));
+  auto.position.set(plateW * 0.55, 0.75, plateD + 18);
+  auto.castShadow = true;
+  siteGroup.add(auto);
+
+  siteGroup.visible = false;
+  scene.add(siteGroup);
 
   const context = new THREE.Group();
   const contexts = [
@@ -124,8 +211,166 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
   scene.add(towerGroup);
   const floors = tower.floors;
   const totalH = floors * floorH;
+  // Scale the fog to the tower so a 30-floor camera is not inside the fog wall.
+  siteFog.near = Math.max(140, totalH * 2.8);
+  siteFog.far = Math.max(700, totalH * 9);
+  // Tall towers need a larger shadow frustum or the lower floors lose shadows.
+  const shadowSpan = Math.max(plateW, plateD, totalH) * 0.9;
+  sun.shadow.camera.left = -shadowSpan;
+  sun.shadow.camera.right = shadowSpan;
+  sun.shadow.camera.top = shadowSpan;
+  sun.shadow.camera.bottom = -shadowSpan;
+  sun.shadow.camera.far = shadowSpan * 3.2;
+  sun.shadow.camera.updateProjectionMatrix();
   const footprintMeshes = [];
   const floorGroups = [];
+
+  // ---------- facade ----------
+  // A complete envelope hides the open slab edges: window bands, balcony
+  // projections, corner piers and a ground-floor shopfront. Geometry is merged
+  // per floor/material so a 30-floor tower stays a few draw calls per floor.
+  const facadeMaterials = {
+    stone: mat(0xf2e8d5, { roughness: 0.92 }),
+    stoneDark: mat(0xe4d6bf, { roughness: 0.95 }),
+    glass: mat(0x4a5f63, { roughness: 0.16, metalness: 0.4 }),
+    metal: mat(0x5b4a38, { roughness: 0.6, metalness: 0.3 }),
+    rail: mat(0x9db3b7, { roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.55 }),
+    wood: mat(0x8a6647, { roughness: 0.85 }),
+    accent: mat(0x9d6a44, { roughness: 0.9 }),
+    canopy: mat(0xd9c9ad, { roughness: 0.9 }),
+  };
+  const unitBox = new THREE.BoxGeometry(1, 1, 1);
+  const box = (w, h, d, x, y, z) => {
+    const geometry = unitBox.clone();
+    geometry.scale(w, h, d);
+    geometry.translate(x, y, z);
+    return geometry;
+  };
+  const addMerged = (floorGroup, geometries, material, { cast = true } = {}) => {
+    if (!geometries.length) return;
+    const merged = mergeGeometries(geometries, false);
+    for (const geometry of geometries) geometry.dispose();
+    if (!merged) return;
+    const mesh = new THREE.Mesh(merged, material);
+    mesh.castShadow = cast;
+    mesh.receiveShadow = true;
+    mesh.userData.shell = true;
+    floorGroup.add(mesh);
+  };
+
+  const buildFacade = (floor, floorGroup, y0) => {
+    const stone = [];
+    const darkStone = [];
+    const glass = [];
+    const metal = [];
+    const rail = [];
+    const accent = [];
+
+    // Four envelope sides; x sides run along z, z sides along x.
+    const sides = [
+      { kind: 'x', fixed: 0, out: -1, length: plateD },
+      { kind: 'x', fixed: plateW, out: 1, length: plateD },
+      { kind: 'z', fixed: 0, out: -1, length: plateW },
+      { kind: 'z', fixed: plateD, out: 1, length: plateW },
+    ];
+
+    const alongBox = (arr, side, center, length, depth, height, y, outward) => {
+      const offset = (outward ?? 0.08) * side.out;
+      if (side.kind === 'x') {
+        arr.push(box(0.14, height, length, side.fixed + offset, y, center));
+      } else {
+        arr.push(box(length, height, 0.14, center, y, side.fixed + offset));
+      }
+    };
+    const paneBox = (arr, side, center, length, height, y) => {
+      const offset = 0.16 * side.out;
+      if (side.kind === 'x') {
+        arr.push(box(0.045, height, length, side.fixed + offset, y, center));
+      } else {
+        arr.push(box(length, height, 0.045, center, y, side.fixed + offset));
+      }
+    };
+    const sliverBox = (arr, side, center, length, height, y, thickness, outward) => {
+      const offset = outward * side.out;
+      if (side.kind === 'x') {
+        arr.push(box(thickness, height, length, side.fixed + offset, y, center));
+      } else {
+        arr.push(box(length, height, thickness, center, y, side.fixed + offset));
+      }
+    };
+
+    const ground = floor === 0;
+    const sill = ground ? 0.18 : 0.9;
+    const windowH = ground ? 2.5 : 1.35;
+    const header = floorH - sill - windowH;
+
+    for (const side of sides) {
+      if (side.length < 1.2) continue;
+      // Floor fascia, spandrel and header.
+      alongBox(darkStone, side, side.length / 2, side.length, 0.16, 0.2, y0 - 0.02, 0.04);
+      if (sill > 0.2) alongBox(darkStone, side, side.length / 2, side.length, 0.14, sill, y0 + sill / 2, 0.08);
+      if (header > 0.1) alongBox(stone, side, side.length / 2, side.length, 0.14, header, y0 + floorH - header / 2, 0.08);
+
+      const panels = Math.max(1, Math.round(side.length / 2.1));
+      const span = side.length / panels;
+      for (let i = 0; i < panels; i += 1) {
+        const center = (i + 0.5) * span;
+        paneBox(glass, side, center, span * 0.76, windowH, y0 + sill + windowH / 2);
+        // Mullions at the panel edges.
+        if (i > 0) sliverBox(metal, side, i * span, 0.1, windowH + 0.1, y0 + sill + windowH / 2, 0.1, 0.18);
+        if (!ground && i > 0 && i % 3 === 0) {
+          sliverBox(accent, side, i * span, 0.18, windowH + 0.2, y0 + sill + windowH / 2, 0.34, 0.19);
+        }
+        // A horizontal transom across tall ground-floor glazing.
+        if (ground) sliverBox(metal, side, center, span * 0.78, 0.06, y0 + sill + windowH * 0.62, 0.08, 0.19);
+      }
+      sliverBox(metal, side, 0.05, 0.1, windowH + 0.12, y0 + sill + windowH / 2, 0.1, 0.18);
+      sliverBox(metal, side, side.length - 0.05, 0.1, windowH + 0.12, y0 + sill + windowH / 2, 0.1, 0.18);
+    }
+
+    // Balcony bands on the long faces, one per floor above the shopfront.
+    if (!ground && plateD > 8) {
+      for (const side of sides) {
+        if (side.kind !== 'x' || side.length < 10) continue;
+        const count = side.length > 22 ? 3 : 2;
+        const width = Math.min(3.2, side.length / (count + 0.6));
+        for (let i = 0; i < count; i += 1) {
+          const center = ((i + 0.5) / count) * side.length;
+          const depth = 1.35;
+          const slabX = side.fixed + side.out * (depth / 2);
+          const railX = side.fixed + side.out * depth;
+          accent.push(box(depth, 0.14, width, slabX, y0 + 0.07, center));
+          accent.push(box(depth, 0.16, 0.12, slabX, y0 + 0.55, center - width / 2));
+          accent.push(box(depth, 0.16, 0.12, slabX, y0 + 0.55, center + width / 2));
+          rail.push(box(0.05, 1.0, width, railX, y0 + 0.64, center));
+          rail.push(box(depth, 1.0, 0.05, slabX, y0 + 0.64, center - width / 2));
+          rail.push(box(depth, 1.0, 0.05, slabX, y0 + 0.64, center + width / 2));
+          metal.push(box(0.06, 0.06, width, railX, y0 + 1.15, center));
+          metal.push(box(depth, 0.06, 0.06, slabX, y0 + 1.15, center - width / 2));
+          metal.push(box(depth, 0.06, 0.06, slabX, y0 + 1.15, center + width / 2));
+        }
+      }
+    }
+
+    // Corner piers give the envelope a crisp edge.
+    for (const [cx, cz] of [[0, 0], [plateW, 0], [0, plateD], [plateW, plateD]]) {
+      stone.push(box(0.46, floorH, 0.46, cx, y0 + floorH / 2, cz));
+    }
+
+    if (ground) {
+      // Entrance canopy on the front (south) face.
+      const canopyZ = plateD + 0.85;
+      darkStone.push(box(3.8, 0.18, 1.7, plateW * 0.5, floorH - 0.32, canopyZ));
+      metal.push(box(0.16, floorH - 0.5, 0.16, plateW * 0.5 - 1.7, (floorH - 0.5) / 2, canopyZ + 0.7));
+      metal.push(box(0.16, floorH - 0.5, 0.16, plateW * 0.5 + 1.7, (floorH - 0.5) / 2, canopyZ + 0.7));
+    }
+    addMerged(floorGroup, stone, facadeMaterials.stone);
+    addMerged(floorGroup, darkStone, facadeMaterials.stoneDark);
+    addMerged(floorGroup, accent, facadeMaterials.accent);
+    addMerged(floorGroup, glass, facadeMaterials.glass, { cast: false });
+    addMerged(floorGroup, metal, facadeMaterials.metal, { cast: false });
+    addMerged(floorGroup, rail, facadeMaterials.rail, { cast: false });
+  };
 
   for (let f = 0; f < floors; f += 1) {
     const y = f * floorH;
@@ -142,57 +387,89 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     slab.receiveShadow = true;
     floorGroup.add(slab);
 
+    const footprintGeos = [];
     for (const flat of project.flats) {
       const layout = flat.layout;
       if (!layout) continue;
-      const footprint = new THREE.Mesh(
-        new THREE.BoxGeometry(mmToMeters(layout.width) - 0.08, 0.05, mmToMeters(layout.depth) - 0.08),
-        mat(TYPE_COLORS[f % TYPE_COLORS.length], { roughness: 1 }),
+      footprintGeos.push(
+        box(
+          mmToMeters(layout.width) - 0.08,
+          0.05,
+          mmToMeters(layout.depth) - 0.08,
+          mmToMeters(layout.x + layout.width / 2),
+          y + 0.03,
+          mmToMeters(layout.y + layout.depth / 2),
+        ),
       );
-      footprint.position.set(
-        mmToMeters(layout.x + layout.width / 2),
-        y + 0.03,
-        mmToMeters(layout.y + layout.depth / 2),
-      );
-      footprint.receiveShadow = true;
-      footprint.userData.flatId = flat.id;
-      footprint.userData.floor = f;
-      footprintMeshes.push(footprint);
-      floorGroup.add(footprint);
-
-      // Simple perimeter walls so the Building/Explode views read as a tower,
-      // not a stack of empty plates. Full interiors load only for the active
-      // floor.
-      const lx = mmToMeters(layout.x);
-      const lz = mmToMeters(layout.y);
-      const lw = mmToMeters(layout.width);
-      const ld = mmToMeters(layout.depth);
-      const wallH = floorH * 0.96;
-      const t = 0.09;
-      const sides = [
-        [lx + lw / 2, y + wallH / 2, lz, lw, wallH, t],
-        [lx + lw / 2, y + wallH / 2, lz + ld, lw, wallH, t],
-        [lx, y + wallH / 2, lz + ld / 2, t, wallH, ld],
-        [lx + lw, y + wallH / 2, lz + ld / 2, t, wallH, ld],
-      ];
-      for (const [wx, wy, wz, sx, sy, sz] of sides) {
-        const wall = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat(0xf6f1e8, { roughness: 0.95 }));
-        wall.position.set(wx, wy, wz);
-        wall.castShadow = true;
-        wall.receiveShadow = true;
-        wall.userData.shell = true;
-        floorGroup.add(wall);
+    }
+    if (footprintGeos.length) {
+      const merged = mergeGeometries(footprintGeos, false);
+      for (const geometry of footprintGeos) geometry.dispose();
+      if (merged) {
+        const footprint = new THREE.Mesh(merged, mat(TYPE_COLORS[f % TYPE_COLORS.length], { roughness: 1 }));
+        footprint.receiveShadow = true;
+        footprint.userData.floor = f;
+        footprintMeshes.push(footprint);
+        floorGroup.add(footprint);
       }
     }
+    buildFacade(f, floorGroup, y);
   }
+  const roofGroup = new THREE.Group();
+  roofGroup.userData.shell = true;
+  towerGroup.add(roofGroup);
   const roof = new THREE.Mesh(
-    new THREE.BoxGeometry(plateW + 0.4, 0.2, plateD + 0.4),
+    new THREE.BoxGeometry(plateW + 0.5, 0.24, plateD + 0.5),
     mat(0xe4dccb, { roughness: 1 }),
   );
-  roof.position.set(plateW / 2, totalH + 0.1, plateD / 2);
+  roof.position.set(plateW / 2, totalH + 0.12, plateD / 2);
   roof.castShadow = true;
-  roof.visible = false; // cutaway: the reference shows floors, not a sealed roof
-  towerGroup.add(roof);
+  roof.receiveShadow = true;
+  roofGroup.add(roof);
+  const parapet = mat(0xeadfcb, { roughness: 0.95 });
+  for (const [w, d, x, z] of [
+    [plateW + 0.5, 0.22, plateW / 2, 0.1],
+    [plateW + 0.5, 0.22, plateW / 2, plateD - 0.1],
+    [0.22, plateD + 0.5, 0.1, plateD / 2],
+    [0.22, plateD + 0.5, plateW - 0.1, plateD / 2],
+  ]) {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 0.95, d), parapet);
+    wall.position.set(x, totalH + 0.7, z);
+    wall.castShadow = true;
+    roofGroup.add(wall);
+  }
+  const stairHead = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.6, 3.2), mat(0xe8ddc9, { roughness: 1 }));
+  stairHead.position.set(plateW * 0.22, totalH + 1.5, plateD * 0.28);
+  stairHead.castShadow = true;
+  roofGroup.add(stairHead);
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 1.6, 16), mat(0xcfd4d1, { roughness: 0.7 }));
+  tank.position.set(plateW * 0.78, totalH + 1.3, plateD * 0.7);
+  tank.castShadow = true;
+  roofGroup.add(tank);
+
+  // Vertical building sign on the front facade (canvas text, no image asset).
+  if (totalH > 9) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 1024;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#efe5d3';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#5a4938';
+    ctx.font = '700 58px Georgia, serif';
+    ctx.textAlign = 'center';
+    const letters = project.project.name.replace(/[^A-Za-z ]/g, '').slice(0, 9).toUpperCase().split('');
+    letters.forEach((letter, index) => ctx.fillText(letter, 64, 84 + index * 70));
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.6, Math.min(7, totalH * 0.48)),
+      new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false }),
+    );
+    sign.position.set(plateW * 0.5, totalH * 0.56, plateD + 0.2);
+    sign.userData.shell = true;
+    towerGroup.add(sign);
+  }
 
   let coreMesh = null;
   if (tower.core && tower.core.width > 0 && tower.core.depth > 0) {
@@ -251,6 +528,7 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     }
     activeGroup.position.y = activeFloor * floorH;
     updateHighlight();
+    renderer.shadowMap.needsUpdate = true;
     requestRender();
   }
 
@@ -345,10 +623,12 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
   }
 
   function buildingView() {
+    // Tall towers need a lower eye level or their roof slab hides the facade.
+    const el = clamp(0.38 - totalH * 0.0026, 0.12, 0.38);
     return fitBoxView(
       new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(plateW, totalH, plateD)),
       -0.8,
-      0.4,
+      el,
       1.08,
     );
   }
@@ -415,6 +695,7 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
   function requestRender() {
     needsRender = true;
   }
+  let refitTimer = 0;
   function resize() {
     const width = container.clientWidth || 1;
     const height = container.clientHeight || 1;
@@ -422,6 +703,16 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     requestRender();
+    window.clearTimeout(refitTimer);
+    refitTimer = window.setTimeout(() => {
+      if (state.mode === 'walk') return;
+      if (state.mode === 'building') flyTo(buildingView(), 0);
+      else if (state.mode === 'one-floor' || state.mode === 'flats') flyTo(floorView(activeFloor), 0);
+      else if (state.mode === 'flat') {
+        const flat = project.flats.find((item) => item.id === activeFlatId);
+        if (flat) flyTo(flatView(flat, activeFloor), 0);
+      }
+    }, 140);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(container);
@@ -461,8 +752,9 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     hemi.color.set(preset.hemiSky);
     hemi.groundColor.set(preset.hemiGround);
     hemi.intensity = preset.hemiIntensity;
-    scene.background.set(preset.background);
+    if (scene.background) scene.background.set(preset.background);
     renderer.toneMappingExposure = preset.exposure;
+    renderer.shadowMap.needsUpdate = true;
     requestRender();
   }
   applySun(DAY);
@@ -532,8 +824,16 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
       raycaster.setFromCamera(ndc, camera);
       const hits = raycaster.intersectObjects(footprintMeshes, false);
       if (hits.length) {
-        const { flatId, floor } = hits[0].object.userData;
-        onFlatPick?.(flatId, floor);
+        const { floor } = hits[0].object.userData;
+        const point = hits[0].point;
+        const xMm = point.x * 1000;
+        const zMm = point.z * 1000;
+        const flat = project.flats.find((item) => {
+          const layout = item.layout;
+          return layout && xMm >= layout.x && xMm <= layout.x + layout.width
+            && zMm >= layout.y && zMm <= layout.y + layout.depth;
+        });
+        if (flat) onFlatPick?.(flat.id, floor);
       }
     }
     if (pointers.size === 0) drag = null;
@@ -603,6 +903,12 @@ export function createProjectScene({ container, project, state, onFlatPick }) {
     activeGroup.visible = oneFloor;
     activeGroup.position.y = activeFloor * floorH;
     context.visible = mode === 'nearby';
+    const outside = mode === 'building' || mode === 'nearby';
+    siteGroup.visible = outside;
+    plinth.visible = !outside;
+    roofGroup.visible = outside;
+    interiorFill.intensity = oneFloor ? 0.42 : 0;
+    scene.fog = outside ? siteFog : null;
     highlight.visible = mode === 'flat' || mode === 'walk';
 
     if (mode === 'walk' && flat) {

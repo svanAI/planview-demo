@@ -828,16 +828,17 @@ function buildWindowTrim(spec, defaultCeilingMm) {
 // ---------------------------------------------------------------------------
 
 const FURNITURE = {
-  linen: 0xbdb2a0,
-  linenDark: 0xa39a89,
-  wood: 0x9c7a52,
-  woodDark: 0x7d5f3d,
-  white: 0xf1ece2,
-  counter: 0xd8d0c2,
-  dark: 0x4c463d,
-  teal: 0x86a097,
-  terracotta: 0xbf8a62,
-  plant: 0x5f7a56,
+  linen: 0xd6c9b4,
+  linenDark: 0xb7a892,
+  wood: 0xa57c4e,
+  woodDark: 0x7a5936,
+  white: 0xf4efe6,
+  counter: 0xc8c1b3,
+  dark: 0x3e3932,
+  teal: 0x7f9a92,
+  terracotta: 0xb97a52,
+  plant: 0x527a4f,
+  metal: 0x8a8a82,
 };
 
 function furnishRoom(group, room, material) {
@@ -860,26 +861,40 @@ function furnishRoom(group, room, material) {
 
   switch (room.kind) {
     case 'living': {
-      const sofaWidth = Math.min(2.4, Math.max(1.4, w - 1.6));
-      box(FURNITURE.linenDark, 0, 0.01, 0.1, Math.min(w - 0.5, 2.8), 0.02, Math.min(d - 0.6, 1.9), { cast: false }); // rug
-      box(FURNITURE.linen, 0, 0.22, -d / 2 + inset + 0.36, sofaWidth, 0.44, 0.78);
-      box(FURNITURE.linenDark, 0, 0.5, -d / 2 + inset + 0.12, sofaWidth, 0.5, 0.18);
-      box(FURNITURE.wood, 0, 0.19, 0.32, Math.min(1.2, w * 0.35), 0.38, 0.58);
-      box(FURNITURE.dark, 0, 0.62, d / 2 - inset - 0.08, Math.min(1.5, w * 0.4), 0.62, 0.06);
+      const rugW = Math.min(w - 0.5, 3.0);
+      const rugD = Math.min(d - 0.6, 2.0);
+      box(FURNITURE.linenDark, 0, 0.01, 0.1, rugW, 0.02, rugD, { cast: false });
+      const sofaW = Math.min(2.5, Math.max(1.4, w - 1.6));
+      const sofaZ = -d / 2 + inset + 0.42;
+      box(FURNITURE.linen, 0, 0.24, sofaZ, sofaW, 0.42, 0.85);
+      box(FURNITURE.linenDark, 0, 0.52, sofaZ - 0.34, sofaW, 0.52, 0.16);
+      box(FURNITURE.linenDark, -sofaW / 2 + 0.08, 0.42, sofaZ, 0.16, 0.32, 0.85);
+      box(FURNITURE.linenDark, sofaW / 2 - 0.08, 0.42, sofaZ, 0.16, 0.32, 0.85);
+      box(FURNITURE.terracotta, -sofaW * 0.22, 0.2, sofaZ - 0.28, 0.42, 0.1, 0.42);
+      box(FURNITURE.teal, sofaW * 0.22, 0.2, sofaZ - 0.28, 0.42, 0.1, 0.42);
+      box(FURNITURE.wood, 0, 0.36, 0.34, Math.min(1.25, w * 0.4), 0.06, 0.62);
+      box(FURNITURE.woodDark, 0, 0.18, 0.34, 0.08, 0.36, 0.5);
+      box(FURNITURE.woodDark, 0, 0.2, d / 2 - inset - 0.22, Math.min(1.6, w * 0.5), 0.4, 0.4);
+      box(FURNITURE.dark, 0, 0.95, d / 2 - inset - 0.05, Math.min(1.35, w * 0.42), 0.72, 0.06);
       break;
     }
     case 'dining': {
-      const tableW = Math.min(1.5, w - 0.9);
-      const tableD = Math.min(0.9, d - 0.9);
+      const tableW = Math.min(1.6, w - 0.9);
+      const tableD = Math.min(0.95, d - 0.9);
       box(FURNITURE.wood, 0, 0.72, 0, tableW, 0.06, tableD);
-      box(FURNITURE.woodDark, 0, 0.36, 0, 0.08, 0.7, tableD * 0.7);
+      box(FURNITURE.woodDark, 0, 0.36, 0, 0.1, 0.7, tableD * 0.7);
       const chair = 0.42;
       for (const dx of [-tableW / 2 - 0.28, tableW / 2 + 0.28]) {
-        for (const dz of [-tableD / 4, tableD / 4]) box(FURNITURE.woodDark, dx, 0.22, dz, chair, 0.44, chair);
+        for (const dz of [-tableD / 4, tableD / 4]) {
+          box(FURNITURE.woodDark, dx, 0.22, dz, chair, 0.44, chair);
+          box(FURNITURE.woodDark, dx, 0.5, dz + (dz < 0 ? -0.16 : 0.16), chair, 0.36, 0.08);
+        }
       }
       for (const dz of [-tableD / 2 - 0.28, tableD / 2 + 0.28]) {
         box(FURNITURE.woodDark, 0, 0.22, dz, chair, 0.44, chair);
+        box(FURNITURE.woodDark, 0, 0.5, dz + (dz < 0 ? -0.16 : 0.16), chair, 0.36, 0.08);
       }
+      box(FURNITURE.woodDark, -w / 2 + inset + 0.22, 0.4, 0, 0.36, 0.8, Math.min(1.1, d * 0.5));
       break;
     }
     case 'kitchen': {
@@ -887,7 +902,11 @@ function furnishRoom(group, room, material) {
       box(FURNITURE.counter, 0, 0.45, -d / 2 + inset + 0.3, run, 0.9, 0.6);
       box(FURNITURE.white, 0, 0.92, -d / 2 + inset + 0.3, run, 0.04, 0.62);
       box(FURNITURE.counter, 0, 1.85, -d / 2 + inset + 0.18, run * 0.8, 0.7, 0.34);
-      box(FURNITURE.dark, run * 0.28, 0.93, -d / 2 + inset + 0.3, 0.5, 0.02, 0.42); // hob
+      box(FURNITURE.woodDark, 0, 1.42, -d / 2 + inset + 0.16, run * 0.72, 0.12, 0.3);
+      box(FURNITURE.dark, run * 0.28, 0.93, -d / 2 + inset + 0.3, 0.5, 0.02, 0.42);
+      box(FURNITURE.metal, run * 0.28, 0.925, -d / 2 + inset + 0.3, 0.46, 0.012, 0.38);
+      box(FURNITURE.metal, -run * 0.26, 0.94, -d / 2 + inset + 0.3, 0.5, 0.02, 0.4);
+      box(FURNITURE.counter, w / 2 - inset - 0.34, 0.9, d / 2 - inset - 0.42, 0.66, 1.8, 0.66);
       break;
     }
     case 'bedroom': {
@@ -896,8 +915,12 @@ function furnishRoom(group, room, material) {
       const bedZ = -d / 2 + inset + 0.06;
       box(FURNITURE.wood, 0, 0.3, bedZ + bedL / 2, bedW, 0.22, bedL);
       box(0xf6f2e9, 0, 0.44, bedZ + bedL / 2, bedW * 0.94, 0.16, bedL * 0.94);
-      box(FURNITURE.woodDark, 0, 0.62, bedZ - 0.02, bedW + 0.1, 0.75, 0.08);
-      box(FURNITURE.linen, 0, 0.48, bedZ + bedL * 0.72, bedW * 0.94, 0.08, bedL * 0.34);
+      box(FURNITURE.linen, 0, 0.5, bedZ + bedL * 0.7, bedW * 0.94, 0.08, bedL * 0.32);
+      box(0xf7f3ea, -bedW * 0.24, 0.56, bedZ + 0.42, bedW * 0.4, 0.1, 0.5);
+      box(0xf7f3ea, bedW * 0.24, 0.56, bedZ + 0.42, bedW * 0.4, 0.1, 0.5);
+      box(FURNITURE.woodDark, 0, 0.68, bedZ - 0.02, bedW + 0.1, 0.86, 0.08);
+      box(FURNITURE.wood, -bedW / 2 - 0.24, 0.28, bedZ + 0.28, 0.42, 0.56, 0.42);
+      box(FURNITURE.wood, bedW / 2 + 0.24, 0.28, bedZ + 0.28, 0.42, 0.56, 0.42);
       const wardrobeW = Math.min(1.6, Math.max(0.8, w - bedW - 1.0));
       if (wardrobeW > 0.7) {
         box(FURNITURE.woodDark, w / 2 - inset - 0.32, 1.1, 0.1, 0.62, 2.2, wardrobeW);
@@ -908,6 +931,9 @@ function furnishRoom(group, room, material) {
       box(FURNITURE.white, 0, 0.44, -d / 2 + inset + 0.28, Math.min(0.9, w * 0.6), 0.18, 0.5);
       box(FURNITURE.counter, 0, 0.7, -d / 2 + inset + 0.2, Math.min(0.8, w * 0.55), 0.12, 0.4);
       box(FURNITURE.white, 0, 0.22, d / 2 - inset - 0.36, 0.4, 0.44, 0.62);
+      box(FURNITURE.metal, 0, 1.55, -d / 2 + inset + 0.02, Math.min(0.7, w * 0.5), 0.55, 0.04);
+      box(FURNITURE.teal, w / 2 - inset - 0.05, 1.0, 0, 0.04, 2.0, Math.min(1.1, d * 0.45));
+      box(FURNITURE.metal, w / 2 - inset - 0.1, 1.1, 0, 0.06, 0.06, Math.min(1.1, d * 0.45));
       break;
     }
     case 'balcony': {

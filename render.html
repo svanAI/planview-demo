@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>planview poster render</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e2d4; }
+      #stage {
+        position: fixed; inset: 0;
+        background: linear-gradient(180deg, #dfe8f0 0%, #f4eee3 58%, #efe7d8 100%);
+      }
+      #stage canvas { display: block; width: 100%; height: 100%; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js",
+          "three/addons/": "./vendor/addons/",
+          "@planview/spec": "./packages/spec/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script type="module" src="./src/render-poster.js"></script>
+  </body>
+</html>

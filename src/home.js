@@ -13,7 +13,17 @@ async function main() {
   if (featured?.tour) {
     try {
       const project = await (await fetch(new URL(`../data/projects/${featured.slug}/shell.json`, import.meta.url))).json();
-      drawPlate(project);
+      const plate = document.getElementById('heroPlate');
+      const poster = new Image();
+      poster.alt = `${project.project.name} tower`;
+      poster.className = 'hero-image';
+      poster.onload = () => {
+        if (!plate) return;
+        plate.classList.add('has-photo');
+        plate.replaceChildren(poster);
+      };
+      poster.onerror = () => drawPlate(project);
+      poster.src = new URL(`../data/posters/${featured.slug}-hero.jpg`, import.meta.url).href;
       const hero = document.getElementById('heroTour');
       if (hero) hero.href = `./tour.html?project=${encodeURIComponent(featured.slug)}`;
     } catch {

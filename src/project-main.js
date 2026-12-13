@@ -12,6 +12,8 @@ const els = {
   stage: $('stage'),
   poster: $('poster'),
   posterPlan: $('posterPlan'),
+  posterPhotoWrap: $('posterPhotoWrap'),
+  posterImage: $('posterImage'),
   posterName: $('posterName'),
   posterMeta: $('posterMeta'),
   posterFine: $('posterFine'),
@@ -129,6 +131,7 @@ async function init() {
     });
   }
   els.retryBtn.addEventListener('click', () => window.location.reload());
+  window.addEventListener('resize', syncStageInset);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       for (const id of ['flatsSheet', 'nearbySheet', 'detailsSheet']) {
@@ -285,6 +288,18 @@ function paintPoster() {
   scaleLabel.textContent = '5 m';
   svg.append(scaleLabel);
   els.posterPlan.replaceChildren(svg);
+  const posterUrl = new URL(`../data/posters/${encodeURIComponent(slug)}.jpg`, import.meta.url).href;
+  const photo = els.posterImage;
+  photo.alt = `${project.project.name} tower`;
+  photo.onload = () => {
+    els.posterPhotoWrap.hidden = false;
+    els.posterPlan.hidden = true;
+  };
+  photo.onerror = () => {
+    els.posterPhotoWrap.hidden = true;
+    els.posterPlan.hidden = false;
+  };
+  photo.src = posterUrl;
 }
 
 function paintFloorRail() {
@@ -404,6 +419,14 @@ function paintNearby() {
   }
 }
 
+function syncStageInset() {
+  // Reserve the space the flat bar and mode toolbar occupy, so the camera
+  // frames the visible stage instead of hiding the model's base behind them.
+  const bar = els.flatBar.hidden ? 0 : els.flatBar.offsetHeight + 10;
+  const toolbar = els.modeToolbar.hidden ? 0 : els.modeToolbar.offsetHeight + 14;
+  document.documentElement.style.setProperty('--tour-bottom-inset', `${bar + toolbar + 10}px`);
+}
+
 function paintFlatBar() {
   const project = state.project;
   const flatItem = flat();
@@ -413,6 +436,7 @@ function paintFlatBar() {
   els.flatName.textContent = `${flatItem.name} · Floor ${state.floor + 1}`;
   els.flatMeta.textContent = `${flatItem.type} · ${flatItem.areaSqft ?? '—'} sq ft · ${flatItem.facing ?? ''} facing`;
   paintRoomChips();
+  syncStageInset();
 }
 
 function paintRoomChips() {
@@ -573,6 +597,7 @@ async function setMode(mode) {
     paintFlatBar();
   }
   paintModeToolbar();
+  syncStageInset();
   syncUrl();
 }
 
@@ -638,6 +663,7 @@ async function open3D() {
     paintFloorRail();
     paintFlatBar();
     paintModeToolbar();
+    syncStageInset();
     syncUrl();
     showHintOnce();
   } catch (error) {
@@ -676,6 +702,7 @@ async function enter2D(message) {
   state.pendingRoom = null;
   paintFlatBar();
   paintPlanSVG();
+  syncStageInset();
   showHintOnce();
   if (message) toast(message);
 }
