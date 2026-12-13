@@ -1,0 +1,207 @@
+/* planview Trace — operator surface (Operate mode: precision over expression).
+   Same tokens as the tour; denser rhythm, everything keyboard-reachable. */
+
+.trace-body {
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.trace-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.trace-brand { display: flex; align-items: baseline; gap: 8px; }
+.trace-mark { font-weight: 700; letter-spacing: -0.02em; }
+.trace-mode {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trace-status {
+  margin: 0;
+  flex: 1;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.trace-status .bad { color: var(--danger); font-weight: 550; }
+
+.trace-actions { display: flex; gap: 8px; }
+
+.trace-main {
+  display: grid;
+  grid-template-columns: 372px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.panel {
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 16px 24px;
+}
+
+.panel-section { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.panel-section:last-child { border-bottom: 0; }
+.panel-section h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+}
+.panel-section h3 {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-align: center;
+}
+
+.field { display: grid; gap: 4px; margin-bottom: 8px; }
+.field > span { font-size: 12.5px; color: var(--ink-soft); }
+.field input,
+.field select {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fffefb;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.field input:focus,
+.field select:focus { border-color: var(--ink); }
+.field input.invalid { border-color: var(--danger); background: #fdf3f1; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 8px; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.end { justify-content: flex-end; align-items: flex-end; }
+.wide { width: 100%; }
+
+.pill.danger { color: var(--danger); border-color: #d8b9b2; }
+.pill.danger:hover { border-color: var(--danger); }
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: start;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 4px 0 6px;
+  cursor: pointer;
+}
+.check input { margin-top: 2px; accent-color: var(--ink); }
+
+.fine { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.fine.error { color: var(--danger); font-weight: 550; }
+.fine.ok { color: #14663a; font-weight: 550; }
+.fine.warn { color: #7a4315; }
+
+.room-list, .opening-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.room-list button,
+.opening-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefb;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-soft);
+}
+.room-list button .dims,
+.opening-list button .dims { color: var(--muted); font-variant-numeric: tabular-nums; }
+.room-list button[aria-current="true"] {
+  border-color: var(--ink);
+  background: #faf6ee;
+  color: var(--ink);
+}
+.room-list .empty,
+.opening-list .empty { padding: 6px 2px; font-size: 12.5px; color: var(--muted); }
+
+.canvas-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #ece5d9;
+}
+.canvas-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.canvas-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--surface-veil);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+.canvas-scale {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-veil);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+.canvas-empty p { margin: 0; }
+.canvas-empty strong { color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .trace-main { grid-template-columns: 1fr; grid-template-rows: minmax(240px, 42dvh) minmax(0, 1fr); }
+  .panel { border-right: 0; border-top: 1px solid var(--line); }
+  .trace-actions .pill { display: none; }
+  .trace-status { display: none; }
+}

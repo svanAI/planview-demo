@@ -1,0 +1,320 @@
+{
+  "id": "pristinia-2bhk-1380",
+  "name": "Pristinia 2 BHK · 2 BHK",
+  "type": "2 BHK",
+  "areaSqft": 1380,
+  "facing": "East",
+  "rooms": [
+    {
+      "id": "bedroom-1",
+      "name": "Bedroom 1",
+      "kind": "bedroom",
+      "rect": {
+        "x": 1829,
+        "y": 0,
+        "width": 3683,
+        "height": 3099
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 5512,
+        "y": 0,
+        "width": 1524,
+        "height": 2591
+      }
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "kind": "living",
+      "rect": {
+        "x": 7036,
+        "y": 0,
+        "width": 3581,
+        "height": 4597
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "kind": "dining",
+      "rect": {
+        "x": 1829,
+        "y": 3099,
+        "width": 4369,
+        "height": 3048
+      }
+    },
+    {
+      "id": "sit-out",
+      "name": "Sit-out",
+      "kind": "balcony",
+      "rect": {
+        "x": 0,
+        "y": 3099,
+        "width": 1829,
+        "height": 3048
+      }
+    },
+    {
+      "id": "passage",
+      "name": "Passage",
+      "kind": "corridor",
+      "rect": {
+        "x": 6198,
+        "y": 4597,
+        "width": 2614,
+        "height": 1550
+      }
+    },
+    {
+      "id": "master-bedroom",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 1829,
+        "y": 6147,
+        "width": 4445,
+        "height": 3505
+      }
+    },
+    {
+      "id": "master-toilet",
+      "name": "Master toilet",
+      "kind": "bath",
+      "rect": {
+        "x": 6274,
+        "y": 6147,
+        "width": 1524,
+        "height": 2896
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 7798,
+        "y": 6147,
+        "width": 2591,
+        "height": 3734
+      }
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "kind": "utility",
+      "rect": {
+        "x": 7798,
+        "y": 9881,
+        "width": 1372,
+        "height": 1524
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "bedroom-1-door",
+      "type": "door",
+      "roomId": "bedroom-1",
+      "side": "south",
+      "offsetMm": 1200,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bedroom-1-north-window",
+      "type": "window",
+      "roomId": "bedroom-1",
+      "side": "north",
+      "offsetMm": 1100,
+      "widthMm": 1500,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bedroom-1-west-window",
+      "type": "window",
+      "roomId": "bedroom-1",
+      "side": "west",
+      "offsetMm": 900,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-1-north-window",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "north",
+      "offsetMm": 450,
+      "widthMm": 600,
+      "heightMm": 900,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 1200,
+      "widthMm": 800,
+      "heightMm": 2100
+    },
+    {
+      "id": "drawing-north-window",
+      "type": "window",
+      "roomId": "drawing",
+      "side": "north",
+      "offsetMm": 900,
+      "widthMm": 1800,
+      "heightMm": 1500,
+      "sillMm": 900
+    },
+    {
+      "id": "drawing-east-window",
+      "type": "window",
+      "roomId": "drawing",
+      "side": "east",
+      "offsetMm": 1200,
+      "widthMm": 1800,
+      "heightMm": 1500,
+      "sillMm": 900
+    },
+    {
+      "id": "drawing-passage-opening",
+      "type": "door",
+      "roomId": "drawing",
+      "side": "south",
+      "offsetMm": 800,
+      "widthMm": 1200,
+      "heightMm": 2200
+    },
+    {
+      "id": "dining-passage-opening",
+      "type": "door",
+      "roomId": "dining",
+      "side": "east",
+      "offsetMm": 1500,
+      "widthMm": 1200,
+      "heightMm": 2200
+    },
+    {
+      "id": "dining-sitout",
+      "type": "balcony",
+      "roomId": "dining",
+      "side": "west",
+      "offsetMm": 300,
+      "widthMm": 2400,
+      "heightMm": 2400
+    },
+    {
+      "id": "passage-kitchen-door",
+      "type": "door",
+      "roomId": "passage",
+      "side": "south",
+      "offsetMm": 1600,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-door",
+      "type": "door",
+      "roomId": "master-bedroom",
+      "side": "north",
+      "offsetMm": 2000,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-west-window",
+      "type": "window",
+      "roomId": "master-bedroom",
+      "side": "west",
+      "offsetMm": 900,
+      "widthMm": 1800,
+      "heightMm": 1500,
+      "sillMm": 900
+    },
+    {
+      "id": "master-south-window",
+      "type": "window",
+      "roomId": "master-bedroom",
+      "side": "south",
+      "offsetMm": 1200,
+      "widthMm": 1800,
+      "heightMm": 1500,
+      "sillMm": 900
+    },
+    {
+      "id": "master-toilet-door",
+      "type": "door",
+      "roomId": "master-toilet",
+      "side": "west",
+      "offsetMm": 1200,
+      "widthMm": 800,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-toilet-south-window",
+      "type": "window",
+      "roomId": "master-toilet",
+      "side": "south",
+      "offsetMm": 500,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1800
+    },
+    {
+      "id": "kitchen-east-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "east",
+      "offsetMm": 900,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 1050
+    },
+    {
+      "id": "kitchen-south-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "south",
+      "offsetMm": 1500,
+      "widthMm": 900,
+      "heightMm": 1200,
+      "sillMm": 1050
+    },
+    {
+      "id": "utility-door",
+      "type": "door",
+      "roomId": "utility",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 800,
+      "heightMm": 2100
+    },
+    {
+      "id": "utility-south-window",
+      "type": "window",
+      "roomId": "utility",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1800
+    }
+  ],
+  "layout": {
+    "flatId": "pristinia-2bhk-1380",
+    "x": 0,
+    "y": 0,
+    "width": 10617,
+    "depth": 11405
+  },
+  "slug": "pristinia-2bhk"
+}

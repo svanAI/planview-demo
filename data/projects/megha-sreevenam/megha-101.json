@@ -1,0 +1,259 @@
+{
+  "id": "megha-101",
+  "name": "Flat 101 · 3 BHK",
+  "type": "3 BHK",
+  "areaSqft": 1377,
+  "facing": "East",
+  "rooms": [
+    {
+      "id": "bed-1",
+      "name": "Bedroom 1",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 3048,
+        "height": 3962
+      }
+    },
+    {
+      "id": "bed-2",
+      "name": "Bedroom 2",
+      "kind": "bedroom",
+      "rect": {
+        "x": 3048,
+        "y": 0,
+        "width": 3048,
+        "height": 3696
+      }
+    },
+    {
+      "id": "bed-3",
+      "name": "Bedroom 3",
+      "kind": "bedroom",
+      "rect": {
+        "x": 6096,
+        "y": 0,
+        "width": 3048,
+        "height": 3658
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "kind": "dining",
+      "rect": {
+        "x": 0,
+        "y": 3962,
+        "width": 3429,
+        "height": 5029
+      }
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "kind": "living",
+      "rect": {
+        "x": 3429,
+        "y": 3962,
+        "width": 4343,
+        "height": 3658
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 7772,
+        "y": 3962,
+        "width": 3048,
+        "height": 3048
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 0,
+        "y": 8991,
+        "width": 1295,
+        "height": 2438
+      }
+    },
+    {
+      "id": "toilet-2",
+      "name": "Toilet 2",
+      "kind": "bath",
+      "rect": {
+        "x": 1295,
+        "y": 8991,
+        "width": 1829,
+        "height": 1219
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "bed-1-door",
+      "type": "door",
+      "roomId": "bed-1",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-1-window",
+      "type": "window",
+      "roomId": "bed-1",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bed-2-door",
+      "type": "door",
+      "roomId": "bed-2",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-2-window",
+      "type": "window",
+      "roomId": "bed-2",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bed-3-door",
+      "type": "door",
+      "roomId": "bed-3",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-3-window",
+      "type": "window",
+      "roomId": "bed-3",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "dining-door",
+      "type": "door",
+      "roomId": "dining",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "dining-window",
+      "type": "window",
+      "roomId": "dining",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "drawing-door",
+      "type": "door",
+      "roomId": "drawing",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "drawing-window",
+      "type": "window",
+      "roomId": "drawing",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-vent",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-2-door",
+      "type": "door",
+      "roomId": "toilet-2",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-2-vent",
+      "type": "window",
+      "roomId": "toilet-2",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    }
+  ],
+  "layout": {
+    "flatId": "megha-101",
+    "x": 5239,
+    "y": 1000,
+    "width": 10820,
+    "depth": 11429
+  },
+  "slug": "megha-sreevenam"
+}

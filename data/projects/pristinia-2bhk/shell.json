@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "slug": "pristinia-2bhk",
+  "project": {
+    "name": "Rajapushpa Pristinia",
+    "developer": "Rajapushpa Properties",
+    "area": "Hyderabad",
+    "status": "Under construction",
+    "description": "The captured 2 BHK plan that started the kill test: a single flat, room by room.",
+    "source": "Developer site, 2026-12-12: unit plan 2 BHK – 1380 sq ft – East Facing (Towers B, C, D & E), backend.rajapushpa.in/uploads/2bhk_1_acc17fc9ce.jpg; north verified from the project master plan compass (backend.rajapushpa.in/uploads/masterplan2_f3a02b84d9.jpg).",
+    "planStatus": "Unit plan captured and traced"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "Verified against the project master plan's compass rose (north up). The unit plan is drawn upright; its east-facing drawing room sits on the east side."
+  },
+  "tower": {
+    "name": "Pristinia 2 BHK",
+    "floors": 1,
+    "floorHeightMm": 2896,
+    "plate": {
+      "widthMm": 10617,
+      "depthMm": 11405
+    },
+    "core": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "depth": 0
+    },
+    "flatsPerFloor": [
+      "pristinia-2bhk-1380"
+    ]
+  },
+  "defaultCeilingHeightMm": 2896,
+  "nearby": [],
+  "flats": [
+    {
+      "id": "pristinia-2bhk-1380",
+      "name": "Pristinia 2 BHK · 2 BHK",
+      "type": "2 BHK",
+      "areaSqft": 1380,
+      "facing": "East",
+      "layout": {
+        "flatId": "pristinia-2bhk-1380",
+        "x": 0,
+        "y": 0,
+        "width": 10617,
+        "depth": 11405
+      },
+      "roomCount": 10
+    }
+  ]
+}

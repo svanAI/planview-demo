@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "slug": "ramky-one-genext",
+  "project": {
+    "name": "Ramky One Genext",
+    "developer": "Ramky Estates & Farms",
+    "area": "Uppal, Hyderabad",
+    "status": "Under construction",
+    "description": "A 596-flat, four-tower project. This tour shows the three published unit types (2 BHK 1310; 3 BHK 1505 and 1860) on a representative 14-floor tower, not the full 596-flat plate.",
+    "source": "MagicBricks project floor plans (2026-12-13) + SquareYards listing; sizes are as printed on the unit plans.",
+    "planStatus": "Unit plans with printed sizes (representative floor)"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Ramky One Genext",
+    "floors": 14,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17764,
+      "depthMm": 39518
+    },
+    "core": {
+      "x": 1000,
+      "y": 18759,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "ramky-2bhk-1310",
+      "ramky-3bhk-1505",
+      "ramky-3bhk-1860"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "NGRI Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Uppal bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Genesys Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "NGRI campus",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "ramky-2bhk-1310",
+      "name": "Unit A · 2 BHK",
+      "type": "2 BHK",
+      "areaSqft": 1310,
+      "facing": "East",
+      "layout": {
+        "flatId": "ramky-2bhk-1310",
+        "x": 4800,
+        "y": 1915,
+        "width": 11964,
+        "depth": 9677
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "ramky-3bhk-1505",
+      "name": "Unit C · 3 BHK",
+      "type": "3 BHK",
+      "areaSqft": 1505,
+      "facing": "East",
+      "layout": {
+        "flatId": "ramky-3bhk-1505",
+        "x": 6286,
+        "y": 14006,
+        "width": 8992,
+        "depth": 11506
+      },
+      "roomCount": 9
+    },
+    {
+      "id": "ramky-3bhk-1860",
+      "name": "Unit E · 3 BHK",
+      "type": "3 BHK",
+      "areaSqft": 1860,
+      "facing": "East",
+      "layout": {
+        "flatId": "ramky-3bhk-1860",
+        "x": 5474,
+        "y": 27355,
+        "width": 10617,
+        "depth": 10821
+      },
+      "roomCount": 10
+    }
+  ]
+}

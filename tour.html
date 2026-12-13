@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e9" />
+    <title>Project tour — planview</title>
+    <meta name="description" content="A true-to-plan 3D tour of a real project: tower, floors, flats and rooms." />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/project.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js",
+          "three/addons/": "./vendor/addons/",
+          "@planview/spec": "./packages/spec/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body class="project-body">
+    <header class="topbar project-topbar">
+      <a class="icon-btn" id="backBtn" href="/work.html" aria-label="Back to all projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </a>
+      <p class="flat-title" id="projectTitle">Opening the project…</p>
+      <button class="text-btn" id="detailsBtn" type="button">Details</button>
+      <button class="text-btn" id="shareBtn" type="button">Share</button>
+    </header>
+
+    <main class="stage project-stage" id="stage">
+      <section class="poster" id="poster" aria-label="Project poster">
+        <div class="poster-plan" id="posterPlan" aria-hidden="true"></div>
+        <div class="poster-copy">
+          <h1 id="posterName">Loading…</h1>
+          <p class="poster-meta" id="posterMeta"></p>
+          <button class="cta poster-cta" id="openBtn" type="button" disabled>Open in 3D</button>
+          <p class="fine" id="posterFine">Room sizes as printed on the brochure. Furniture indicative.</p>
+        </div>
+      </section>
+
+      <div class="tour-layer" id="tourLayer" hidden></div>
+      <div class="plan-layer project-plan-layer" id="planLayer" hidden role="group" aria-label="Interactive 2D floor plan"></div>
+      <div class="loading3d" id="loading3d" hidden role="status"><span class="loading-dot" aria-hidden="true"></span><p>Building the 3D view…</p></div>
+
+      <nav class="floor-rail" id="floorRail" hidden aria-label="Floors"></nav>
+      <div class="compass-chip" id="compassChip" aria-hidden="true" hidden><span>N</span></div>
+
+      <div class="hint" id="hint" hidden><span class="hint-icon" aria-hidden="true">✥</span>Drag to look around · pinch or scroll to zoom</div>
+
+      <div class="flat-bar" id="flatBar" hidden>
+        <div class="flat-bar-head">
+          <button class="icon-btn small" id="prevFlat" type="button" aria-label="Previous flat">‹</button>
+          <div class="flat-bar-title"><strong id="flatName">Flat</strong><span id="flatMeta"></span></div>
+          <button class="icon-btn small" id="nextFlat" type="button" aria-label="Next flat">›</button>
+        </div>
+        <div class="flat-bar-actions">
+          <button class="pill small" id="allFlatsBtn" type="button">All flats</button>
+          <button class="pill small" id="buildingBtn" type="button">Building</button>
+          <button class="pill small" id="sunToggle" type="button" aria-pressed="false">☀ <span id="sunLabel">Daylight</span></button>
+        </div>
+        <div class="room-chips" id="roomChips" role="group" aria-label="Rooms"></div>
+      </div>
+
+      <div class="mode-toolbar" id="modeToolbar" hidden role="toolbar" aria-label="View">
+        <button class="mode-btn" data-mode="building" type="button">Building</button>
+        <button class="mode-btn" data-mode="one-floor" type="button">One floor</button>
+        <button class="mode-btn" data-mode="explode" type="button">Explode</button>
+        <button class="mode-btn" data-mode="flats" type="button">Flats</button>
+        <button class="mode-btn" data-mode="nearby" type="button">Nearby</button>
+        <button class="mode-btn" data-mode="walk" type="button">Walk</button>
+        <button class="mode-btn ghost" data-mode="reset" type="button">Reset</button>
+      </div>
+
+      <section class="sheet flats-sheet" id="flatsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="flatsTitle">
+        <div class="sheet-head"><h2 id="flatsTitle">Flats</h2><button class="icon-btn small" data-close="flatsSheet" aria-label="Close flats">×</button></div>
+        <p class="sheet-sub" id="flatsSub"></p>
+        <div class="flats-list" id="flatsList"></div>
+      </section>
+
+      <section class="sheet nearby-sheet" id="nearbySheet" hidden role="dialog" aria-modal="true" aria-labelledby="nearbyTitle">
+        <div class="sheet-head"><h2 id="nearbyTitle">Nearby</h2><button class="icon-btn small" data-close="nearbySheet" aria-label="Close nearby">×</button></div>
+        <p class="sheet-sub">Landmarks around the project, recorded from public listings. The surrounding building massing is stylised, not a survey; check the map before you travel.</p>
+        <ul class="nearby-list" id="nearbyList"></ul>
+      </section>
+
+      <section class="sheet details-sheet" id="detailsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+        <div class="sheet-head"><h2 id="detailsTitle">Details</h2><button class="icon-btn small" data-close="detailsSheet" aria-label="Close details">×</button></div>
+        <div id="detailsBody"></div>
+      </section>
+    </main>
+
+    <section class="error-screen" id="errorScreen" hidden aria-labelledby="errorTitle">
+      <div class="error-card">
+        <h1 id="errorTitle">This project couldn't open</h1>
+        <p id="errorMessage">Something interrupted the project data.</p>
+        <div class="error-actions">
+          <button class="cta" id="retryBtn" type="button">Try again</button>
+          <a class="pill" id="errorWhatsapp" href="#" target="_blank" rel="noopener">Ask on WhatsApp instead</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="./src/project-main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "slug": "srk-river-front",
+  "project": {
+    "name": "SRK River Front Residency",
+    "developer": "SRK Developers",
+    "area": "Nagole, Hyderabad",
+    "status": "Under construction",
+    "description": "15 flats on a typical floor of three homes, beside the river front at Nagole.",
+    "source": "SquareYards project page (2026-12-13) + captured typical floor plan: data/captures/projects/srk-river-front/.",
+    "planStatus": "Typical floor plan + unit plans captured"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "SRK River Front Residency",
+    "floors": 5,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17230,
+      "depthMm": 30905
+    },
+    "core": {
+      "x": 1000,
+      "y": 14453,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "srk-3bhk-west",
+      "srk-2bhk-north",
+      "srk-3bhk-east"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Nagole Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Nagole bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Vasavi Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "River-front park",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "srk-3bhk-west",
+      "name": "Flat 1 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 1400,
+      "facing": "West",
+      "layout": {
+        "flatId": "srk-3bhk-west",
+        "x": 5714,
+        "y": 1254,
+        "width": 9602,
+        "depth": 8127
+      },
+      "roomCount": 7
+    },
+    {
+      "id": "srk-2bhk-north",
+      "name": "Flat 2 · 2 BHK North",
+      "type": "2 BHK",
+      "areaSqft": 1015,
+      "facing": "North",
+      "layout": {
+        "flatId": "srk-2bhk-north",
+        "x": 4800,
+        "y": 11821,
+        "width": 11430,
+        "depth": 7264
+      },
+      "roomCount": 6
+    },
+    {
+      "id": "srk-3bhk-east",
+      "name": "Flat 3 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1400,
+      "facing": "East",
+      "layout": {
+        "flatId": "srk-3bhk-east",
+        "x": 5524,
+        "y": 21270,
+        "width": 9983,
+        "depth": 8635
+      },
+      "roomCount": 7
+    }
+  ]
+}

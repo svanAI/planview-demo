@@ -1,0 +1,439 @@
+{
+  "id": "csr-6",
+  "name": "Flat 6 · 4 BHK North",
+  "type": "4 BHK",
+  "areaSqft": 3515,
+  "facing": "North",
+  "rooms": [
+    {
+      "id": "bed-1",
+      "name": "Bedroom 1",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 4597,
+        "height": 3708
+      }
+    },
+    {
+      "id": "bed-2",
+      "name": "Bedroom 2",
+      "kind": "bedroom",
+      "rect": {
+        "x": 4597,
+        "y": 0,
+        "width": 3658,
+        "height": 4343
+      }
+    },
+    {
+      "id": "bed-3",
+      "name": "Bedroom 3",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 4343,
+        "width": 4623,
+        "height": 3708
+      }
+    },
+    {
+      "id": "master",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 4623,
+        "y": 4343,
+        "width": 6172,
+        "height": 4343
+      }
+    },
+    {
+      "id": "living",
+      "name": "Living",
+      "kind": "living",
+      "rect": {
+        "x": 0,
+        "y": 8686,
+        "width": 4115,
+        "height": 4547
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "kind": "dining",
+      "rect": {
+        "x": 4115,
+        "y": 8686,
+        "width": 4115,
+        "height": 4039
+      }
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "kind": "living",
+      "rect": {
+        "x": 0,
+        "y": 13233,
+        "width": 3861,
+        "height": 3912
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 3861,
+        "y": 13233,
+        "width": 3124,
+        "height": 3099
+      }
+    },
+    {
+      "id": "wic",
+      "name": "Walk-in closet",
+      "kind": "utility",
+      "rect": {
+        "x": 6985,
+        "y": 13233,
+        "width": 2870,
+        "height": 1956
+      }
+    },
+    {
+      "id": "puja",
+      "name": "Puja",
+      "kind": "utility",
+      "rect": {
+        "x": 9855,
+        "y": 13233,
+        "width": 1397,
+        "height": 1448
+      }
+    },
+    {
+      "id": "store",
+      "name": "Store",
+      "kind": "utility",
+      "rect": {
+        "x": 0,
+        "y": 17145,
+        "width": 1397,
+        "height": 1499
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 1397,
+        "y": 17145,
+        "width": 3099,
+        "height": 1524
+      }
+    },
+    {
+      "id": "toilet-2",
+      "name": "Toilet 2",
+      "kind": "bath",
+      "rect": {
+        "x": 4496,
+        "y": 17145,
+        "width": 3200,
+        "height": 1956
+      }
+    },
+    {
+      "id": "toilet-3",
+      "name": "Toilet 3",
+      "kind": "bath",
+      "rect": {
+        "x": 7696,
+        "y": 17145,
+        "width": 1524,
+        "height": 2438
+      }
+    },
+    {
+      "id": "toilet-4",
+      "name": "Toilet 4",
+      "kind": "bath",
+      "rect": {
+        "x": 0,
+        "y": 19583,
+        "width": 2819,
+        "height": 1524
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "bed-1-door",
+      "type": "door",
+      "roomId": "bed-1",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-1-window",
+      "type": "window",
+      "roomId": "bed-1",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bed-2-door",
+      "type": "door",
+      "roomId": "bed-2",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-2-window",
+      "type": "window",
+      "roomId": "bed-2",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bed-3-door",
+      "type": "door",
+      "roomId": "bed-3",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-3-window",
+      "type": "window",
+      "roomId": "bed-3",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "master-door",
+      "type": "door",
+      "roomId": "master",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-window",
+      "type": "window",
+      "roomId": "master",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "living-door",
+      "type": "door",
+      "roomId": "living",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "living-window",
+      "type": "window",
+      "roomId": "living",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "dining-door",
+      "type": "door",
+      "roomId": "dining",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "dining-window",
+      "type": "window",
+      "roomId": "dining",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "drawing-door",
+      "type": "door",
+      "roomId": "drawing",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "drawing-window",
+      "type": "window",
+      "roomId": "drawing",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "wic-door",
+      "type": "door",
+      "roomId": "wic",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "puja-door",
+      "type": "door",
+      "roomId": "puja",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "store-door",
+      "type": "door",
+      "roomId": "store",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-vent",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-2-door",
+      "type": "door",
+      "roomId": "toilet-2",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-2-vent",
+      "type": "window",
+      "roomId": "toilet-2",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-3-door",
+      "type": "door",
+      "roomId": "toilet-3",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-3-vent",
+      "type": "window",
+      "roomId": "toilet-3",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-4-door",
+      "type": "door",
+      "roomId": "toilet-4",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-4-vent",
+      "type": "window",
+      "roomId": "toilet-4",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    }
+  ],
+  "layout": {
+    "flatId": "csr-6",
+    "x": 4889,
+    "y": 91428,
+    "width": 11252,
+    "depth": 21107
+  },
+  "slug": "csr-ashvattha"
+}

@@ -1,0 +1,210 @@
+{
+  "id": "srk-3bhk-east",
+  "name": "Flat 3 · 3 BHK East",
+  "type": "3 BHK",
+  "areaSqft": 1400,
+  "facing": "East",
+  "rooms": [
+    {
+      "id": "hall",
+      "name": "Hall",
+      "kind": "living",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 5055,
+        "height": 3962
+      }
+    },
+    {
+      "id": "master",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 5055,
+        "y": 0,
+        "width": 3810,
+        "height": 3454
+      }
+    },
+    {
+      "id": "child",
+      "name": "Child bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 3962,
+        "width": 3353,
+        "height": 3454
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 3353,
+        "y": 3962,
+        "width": 2210,
+        "height": 3048
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 5563,
+        "y": 3962,
+        "width": 2210,
+        "height": 1219
+      }
+    },
+    {
+      "id": "toilet-2",
+      "name": "Toilet 2",
+      "kind": "bath",
+      "rect": {
+        "x": 7773,
+        "y": 3962,
+        "width": 2210,
+        "height": 1219
+      }
+    },
+    {
+      "id": "balcony",
+      "name": "Balcony",
+      "kind": "balcony",
+      "rect": {
+        "x": 0,
+        "y": 7416,
+        "width": 3048,
+        "height": 1219
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "hall-door",
+      "type": "door",
+      "roomId": "hall",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "hall-window",
+      "type": "window",
+      "roomId": "hall",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "master-door",
+      "type": "door",
+      "roomId": "master",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-window",
+      "type": "window",
+      "roomId": "master",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "child-door",
+      "type": "door",
+      "roomId": "child",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "child-window",
+      "type": "window",
+      "roomId": "child",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-vent",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-2-door",
+      "type": "door",
+      "roomId": "toilet-2",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-2-vent",
+      "type": "window",
+      "roomId": "toilet-2",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    }
+  ],
+  "layout": {
+    "flatId": "srk-3bhk-east",
+    "x": 5524,
+    "y": 21270,
+    "width": 9983,
+    "depth": 8635
+  },
+  "slug": "srk-river-front"
+}

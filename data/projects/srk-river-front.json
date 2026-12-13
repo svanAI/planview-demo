@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 2,
+  "slug": "srk-river-front",
+  "project": {
+    "name": "SRK River Front Residency",
+    "developer": "SRK Developers",
+    "area": "Nagole, Hyderabad",
+    "status": "Under construction",
+    "description": "15 flats on a typical floor of three homes, beside the river front at Nagole.",
+    "source": "SquareYards project page (2026-12-13) + captured typical floor plan: data/captures/projects/srk-river-front/.",
+    "planStatus": "Typical floor plan + unit plans captured"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "defaultCeilingHeightMm": 3000,
+  "tower": {
+    "name": "SRK River Front Residency",
+    "floors": 5,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17230,
+      "depthMm": 30905
+    },
+    "core": {
+      "x": 1000,
+      "y": 14453,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "srk-3bhk-west",
+      "srk-2bhk-north",
+      "srk-3bhk-east"
+    ]
+  },
+  "flats": [
+    {
+      "id": "srk-3bhk-west",
+      "name": "Flat 1 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 1400,
+      "facing": "West",
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living",
+          "kind": "living",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 4877,
+            "height": 3454
+          }
+        },
+        {
+          "id": "master",
+          "name": "Master bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 4877,
+            "y": 0,
+            "width": 3810,
+            "height": 3454
+          }
+        },
+        {
+          "id": "child",
+          "name": "Child bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 0,
+            "y": 3454,
+            "width": 3353,
+            "height": 3454
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "kind": "kitchen",
+          "rect": {
+            "x": 3353,
+            "y": 3454,
+            "width": 1829,
+            "height": 3048
+          }
+        },
+        {
+          "id": "toilet-1",
+          "name": "Toilet 1",
+          "kind": "bath",
+          "rect": {
+            "x": 5182,
+            "y": 3454,
+            "width": 2210,
+            "height": 1219
+          }
+        },
+        {
+          "id": "toilet-2",
+          "name": "Toilet 2",
+          "kind": "bath",
+          "rect": {
+            "x": 7392,
+            "y": 3454,
+            "width": 2210,
+            "height": 1219
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "kind": "balcony",
+          "rect": {
+            "x": 0,
+            "y": 6908,
+            "width": 3048,
+            "height": 1219
+          }
+        }
+      ],
+      "openings": [
+        {
+          "id": "living-door",
+          "type": "door",
+          "roomId": "living",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "living-window",
+          "type": "window",
+          "roomId": "living",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "master-door",
+          "type": "door",
+          "roomId": "master",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "master-window",
+          "type": "window",
+          "roomId": "master",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "child-door",
+          "type": "door",
+          "roomId": "child",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "child-window",
+          "type": "window",
+          "roomId": "child",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "kitchen-door",
+          "type": "door",
+          "roomId": "kitchen",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "kitchen-window",
+          "type": "window",
+          "roomId": "kitchen",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "toilet-1-door",
+          "type": "door",
+          "roomId": "toilet-1",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "toilet-1-vent",
+          "type": "window",
+          "roomId": "toilet-1",
+          "side": "east",
+          "offsetMm": 200,
+          "widthMm": 600,
+          "heightMm": 600,
+          "sillMm": 1500
+        },
+        {
+          "id": "toilet-2-door",
+          "type": "door",
+          "roomId": "toilet-2",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "toilet-2-vent",
+          "type": "window",
+          "roomId": "toilet-2",
+          "side": "east",
+          "offsetMm": 200,
+          "widthMm": 600,
+          "heightMm": 600,
+          "sillMm": 1500
+        }
+      ],
+      "layout": {
+        "flatId": "srk-3bhk-west",
+        "x": 5714,
+        "y": 1254,
+        "width": 9602,
+        "depth": 8127
+      }
+    },
+    {
+      "id": "srk-2bhk-north",
+      "name": "Flat 2 · 2 BHK North",
+      "type": "2 BHK",
+      "areaSqft": 1015,
+      "facing": "North",
+      "rooms": [
+        {
+          "id": "living",
+          "name": "Living",
+          "kind": "living",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 4877,
+            "height": 3454
+          }
+        },
+        {
+          "id": "master",
+          "name": "Master bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 4877,
+            "y": 0,
+            "width": 3505,
+            "height": 3759
+          }
+        },
+        {
+          "id": "child",
+          "name": "Child bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 8382,
+            "y": 0,
+            "width": 3048,
+            "height": 3759
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Open kitchen",
+          "kind": "kitchen",
+          "rect": {
+            "x": 0,
+            "y": 3759,
+            "width": 2540,
+            "height": 3505
+          }
+        },
+        {
+          "id": "toilet",
+          "name": "Toilet",
+          "kind": "bath",
+          "rect": {
+            "x": 2540,
+            "y": 3759,
+            "width": 2210,
+            "height": 1219
+          }
+        },
+        {
+          "id": "utility",
+          "name": "Utility",
+          "kind": "utility",
+          "rect": {
+            "x": 4750,
+            "y": 3759,
+            "width": 1829,
+            "height": 1219
+          }
+        }
+      ],
+      "openings": [
+        {
+          "id": "living-door",
+          "type": "door",
+          "roomId": "living",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "living-window",
+          "type": "window",
+          "roomId": "living",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "master-door",
+          "type": "door",
+          "roomId": "master",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "master-window",
+          "type": "window",
+          "roomId": "master",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "child-door",
+          "type": "door",
+          "roomId": "child",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "child-window",
+          "type": "window",
+          "roomId": "child",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "kitchen-door",
+          "type": "door",
+          "roomId": "kitchen",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "kitchen-window",
+          "type": "window",
+          "roomId": "kitchen",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "toilet-door",
+          "type": "door",
+          "roomId": "toilet",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "toilet-vent",
+          "type": "window",
+          "roomId": "toilet",
+          "side": "east",
+          "offsetMm": 200,
+          "widthMm": 600,
+          "heightMm": 600,
+          "sillMm": 1500
+        },
+        {
+          "id": "utility-door",
+          "type": "door",
+          "roomId": "utility",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        }
+      ],
+      "layout": {
+        "flatId": "srk-2bhk-north",
+        "x": 4800,
+        "y": 11821,
+        "width": 11430,
+        "depth": 7264
+      }
+    },
+    {
+      "id": "srk-3bhk-east",
+      "name": "Flat 3 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1400,
+      "facing": "East",
+      "rooms": [
+        {
+          "id": "hall",
+          "name": "Hall",
+          "kind": "living",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 5055,
+            "height": 3962
+          }
+        },
+        {
+          "id": "master",
+          "name": "Master bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 5055,
+            "y": 0,
+            "width": 3810,
+            "height": 3454
+          }
+        },
+        {
+          "id": "child",
+          "name": "Child bedroom",
+          "kind": "bedroom",
+          "rect": {
+            "x": 0,
+            "y": 3962,
+            "width": 3353,
+            "height": 3454
+          }
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "kind": "kitchen",
+          "rect": {
+            "x": 3353,
+            "y": 3962,
+            "width": 2210,
+            "height": 3048
+          }
+        },
+        {
+          "id": "toilet-1",
+          "name": "Toilet 1",
+          "kind": "bath",
+          "rect": {
+            "x": 5563,
+            "y": 3962,
+            "width": 2210,
+            "height": 1219
+          }
+        },
+        {
+          "id": "toilet-2",
+          "name": "Toilet 2",
+          "kind": "bath",
+          "rect": {
+            "x": 7773,
+            "y": 3962,
+            "width": 2210,
+            "height": 1219
+          }
+        },
+        {
+          "id": "balcony",
+          "name": "Balcony",
+          "kind": "balcony",
+          "rect": {
+            "x": 0,
+            "y": 7416,
+            "width": 3048,
+            "height": 1219
+          }
+        }
+      ],
+      "openings": [
+        {
+          "id": "hall-door",
+          "type": "door",
+          "roomId": "hall",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "hall-window",
+          "type": "window",
+          "roomId": "hall",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "master-door",
+          "type": "door",
+          "roomId": "master",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "master-window",
+          "type": "window",
+          "roomId": "master",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "child-door",
+          "type": "door",
+          "roomId": "child",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "child-window",
+          "type": "window",
+          "roomId": "child",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "kitchen-door",
+          "type": "door",
+          "roomId": "kitchen",
+          "side": "east",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "kitchen-window",
+          "type": "window",
+          "roomId": "kitchen",
+          "side": "north",
+          "offsetMm": 400,
+          "widthMm": 1200,
+          "heightMm": 1350,
+          "sillMm": 900
+        },
+        {
+          "id": "toilet-1-door",
+          "type": "door",
+          "roomId": "toilet-1",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "toilet-1-vent",
+          "type": "window",
+          "roomId": "toilet-1",
+          "side": "east",
+          "offsetMm": 200,
+          "widthMm": 600,
+          "heightMm": 600,
+          "sillMm": 1500
+        },
+        {
+          "id": "toilet-2-door",
+          "type": "door",
+          "roomId": "toilet-2",
+          "side": "south",
+          "offsetMm": 300,
+          "widthMm": 900,
+          "heightMm": 2100
+        },
+        {
+          "id": "toilet-2-vent",
+          "type": "window",
+          "roomId": "toilet-2",
+          "side": "east",
+          "offsetMm": 200,
+          "widthMm": 600,
+          "heightMm": 600,
+          "sillMm": 1500
+        }
+      ],
+      "layout": {
+        "flatId": "srk-3bhk-east",
+        "x": 5524,
+        "y": 21270,
+        "width": 9983,
+        "depth": 8635
+      }
+    }
+  ],
+  "nearby": [
+    {
+      "name": "Nagole Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Nagole bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Vasavi Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "River-front park",
+      "kind": "park"
+    }
+  ]
+}

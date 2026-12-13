@@ -1,0 +1,249 @@
+{
+  "id": "aishwarya-2bhk-west-a",
+  "name": "Flat 2 · 2 BHK West",
+  "type": "2 BHK",
+  "areaSqft": 1250,
+  "facing": "West",
+  "rooms": [
+    {
+      "id": "c-bedroom",
+      "name": "Children bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 3200,
+        "height": 3924
+      }
+    },
+    {
+      "id": "pooja",
+      "name": "Pooja",
+      "kind": "utility",
+      "rect": {
+        "x": 3200,
+        "y": 0,
+        "width": 1067,
+        "height": 1829
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 4267,
+        "y": 0,
+        "width": 2210,
+        "height": 2896
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 6477,
+        "y": 0,
+        "width": 2134,
+        "height": 1219
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "kind": "dining",
+      "rect": {
+        "x": 8611,
+        "y": 0,
+        "width": 2438,
+        "height": 3048
+      }
+    },
+    {
+      "id": "toilet-2",
+      "name": "Toilet 2",
+      "kind": "bath",
+      "rect": {
+        "x": 0,
+        "y": 3924,
+        "width": 2134,
+        "height": 1295
+      }
+    },
+    {
+      "id": "master",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 2134,
+        "y": 3924,
+        "width": 3505,
+        "height": 3962
+      }
+    },
+    {
+      "id": "living",
+      "name": "Living",
+      "kind": "living",
+      "rect": {
+        "x": 5639,
+        "y": 3924,
+        "width": 3124,
+        "height": 5410
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "c-bedroom-door",
+      "type": "door",
+      "roomId": "c-bedroom",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "c-bedroom-window",
+      "type": "window",
+      "roomId": "c-bedroom",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "pooja-door",
+      "type": "door",
+      "roomId": "pooja",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-vent",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "dining-door",
+      "type": "door",
+      "roomId": "dining",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "dining-window",
+      "type": "window",
+      "roomId": "dining",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-2-door",
+      "type": "door",
+      "roomId": "toilet-2",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-2-vent",
+      "type": "window",
+      "roomId": "toilet-2",
+      "side": "east",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "master-door",
+      "type": "door",
+      "roomId": "master",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-window",
+      "type": "window",
+      "roomId": "master",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "living-door",
+      "type": "door",
+      "roomId": "living",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "living-window",
+      "type": "window",
+      "roomId": "living",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    }
+  ],
+  "layout": {
+    "flatId": "aishwarya-2bhk-west-a",
+    "x": 5220,
+    "y": 17378,
+    "width": 11049,
+    "depth": 9334
+  },
+  "slug": "aishwarya-varamala"
+}

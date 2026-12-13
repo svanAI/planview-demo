@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e9" />
+    <title>planview — sell before you build</title>
+    <meta name="description" content="A developer's brochure becomes a true-to-plan 3D home tour a buyer opens from a WhatsApp link." />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/marketing.css" />
+  </head>
+  <body class="marketing">
+    <header class="site-nav">
+      <a class="site-logo" href="/">planview<span>.</span></a>
+      <nav class="site-links" aria-label="Main">
+        <a href="#problem">Why</a>
+        <a href="#how">How</a>
+        <a href="#scale">Every scale</a>
+        <a href="/work.html">Our work</a>
+      </nav>
+      <a class="cta nav-cta" id="navWhatsapp" href="https://wa.me/?text=Hi%20planview%2C%20I%27d%20like%20a%203D%20walkthrough." target="_blank" rel="noopener">WhatsApp us</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Sell before<br />you build.</h1>
+          <p class="lede">A buyer cannot read a floor plan. Give them the home, walkable in a phone browser, from a WhatsApp link, with the sizes printed on your brochure.</p>
+          <div class="hero-actions">
+            <a class="cta" id="heroTour" href="/tour.html?project=srk-river-front">Open a live project</a>
+            <a class="pill" href="/work.html">All projects</a>
+          </div>
+          <p class="hero-note">No app. No form. One link that opens in the browser your buyer already has.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-plate" id="heroPlate"></div>
+          <div class="hero-chip">Tower · floor · flat · room</div>
+        </div>
+      </section>
+
+      <section class="statement" id="problem">
+        <h2>“Is the bedroom big enough for our bed?”</h2>
+        <p class="section-lede">A PDF plan cannot answer that. Renders look beautiful and answer nothing. Buyers guess, visit late, and drop out. The sales team spends its day translating drawings instead of selling homes.</p>
+      </section>
+
+      <section class="steps" id="how">
+        <h2>Read the plan. Build the tower. Send the link.</h2>
+        <div class="step-grid">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Read</h3>
+            <p>We read the walls, rooms, doors, windows and printed dimensions from your brochure into one checked Spec. Every number is stored in millimetres; every label stays true to the plan.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Build</h3>
+            <p>Your Spec generates the tower, the floors, every flat and every room, with orientation-true sun, a compass and a scale. No bespoke modelling per project.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Share</h3>
+            <p>One WhatsApp link carries the project, the floor, the flat, the room and the light. It opens on a mid-range phone without an app or a download.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="scale" id="scale">
+        <div class="scale-copy">
+          <h2>From one room to the whole township.</h2>
+          <p class="section-lede">Start inside a bedroom, pull back to the floor, the tower, the street and the neighbourhood. The same Spec drives every view, so nothing disagrees with anything else.</p>
+          <ul class="scale-list">
+            <li><strong>Home</strong>: rooms, openings, true sizes.</li>
+            <li><strong>Floor</strong>: the typical plate and your flat's place on it.</li>
+            <li><strong>Tower</strong>: every floor, exploded or isolated.</li>
+            <li><strong>Context</strong>: the street, the metro, the landmarks.</li>
+          </ul>
+        </div>
+        <div class="scale-visual" aria-hidden="true">
+          <div class="scale-bar"><span>1 home</span><span>1 floor</span><span>1 tower</span><span>1 township</span></div>
+        </div>
+      </section>
+
+      <section class="site-context">
+        <div>
+          <h2>Sun, shadows and north, not decoration.</h2>
+          <p class="section-lede">The evening toggle follows the brochure's verified north arrow, so the room that catches the evening light in the tour is the room that catches it on site. The compass and scale bar keep every view honest.</p>
+        </div>
+        <div class="context-cards">
+          <div class="context-card"><h3>Evening light</h3><p>West rooms glow because the plan says west.</p></div>
+          <div class="context-card"><h3>True north</h3><p>Verified against the brochure before it is trusted.</p></div>
+          <div class="context-card"><h3>Real scale</h3><p>Feet and inches exactly as printed, stored losslessly.</p></div>
+        </div>
+      </section>
+
+      <section class="work-teaser">
+        <div class="work-teaser-head">
+          <div>
+            <h2>Real plans, real towers.</h2>
+          </div>
+          <a class="pill" href="/work.html">See all projects</a>
+        </div>
+        <div class="work-grid" id="homeProjects"></div>
+      </section>
+
+      <section class="closing">
+        <h2>Send one link on WhatsApp.</h2>
+        <p class="section-lede">No app, no login, no thirty-second download. The buyer opens the tower, walks their floor, and comes back knowing which flat they want.</p>
+        <a class="cta" id="closingWhatsapp" href="https://wa.me/?text=Hi%20planview%2C%20I%27d%20like%20a%203D%20walkthrough." target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>planview · true-to-plan 3D tours</p>
+      <p><a href="/work.html">Projects</a> · <a href="mailto:hello@svanai.com">hello@svanai.com</a></p>
+      <p class="fine">Artist's impressions built from published plans. Check all sizes with your architect before construction.</p>
+    </footer>
+
+    <script type="module" src="./src/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "slug": "vasavi-crown-east",
+  "project": {
+    "name": "Vasavi Crown East",
+    "developer": "Vasavi Group",
+    "area": "Uppal, Hyderabad",
+    "status": "Under construction · possession Mar 2028",
+    "description": "The typical floor has ten homes of four types. This tour shows the four published 3 BHK 2120 homes; the 2350, 1820 and 1235 types are omitted because their room sizes are not printed on the public plan.",
+    "source": "Vasavi Group project page unit plan and typical floor plan: thevaasavigroup.com/projects/crown-east-sky-villas-in-hyderabad.",
+    "planStatus": "Published 3 BHK 2120 unit plan with printed sizes (four of ten homes)"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Vasavi Crown East",
+    "floors": 34,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 30160,
+      "depthMm": 35656
+    },
+    "core": {
+      "x": 1000,
+      "y": 16828,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "vce-2",
+      "vce-4",
+      "vce-1",
+      "vce-3"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "NGRI Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Uppal bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Genesys Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Uppal lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "vce-2",
+      "name": "Flat 2 · 3 BHK East 2120",
+      "type": "3 BHK",
+      "areaSqft": 2120,
+      "facing": "East",
+      "layout": {
+        "flatId": "vce-2",
+        "x": 4800,
+        "y": 1000,
+        "width": 11430,
+        "depth": 16078
+      },
+      "roomCount": 14
+    },
+    {
+      "id": "vce-4",
+      "name": "Flat 4 · 3 BHK East 2120",
+      "type": "3 BHK",
+      "areaSqft": 2120,
+      "facing": "East",
+      "layout": {
+        "flatId": "vce-4",
+        "x": 17730,
+        "y": 1000,
+        "width": 11430,
+        "depth": 16078
+      },
+      "roomCount": 14
+    },
+    {
+      "id": "vce-1",
+      "name": "Flat 1 · 3 BHK West 2120",
+      "type": "3 BHK",
+      "areaSqft": 2120,
+      "facing": "West",
+      "layout": {
+        "flatId": "vce-1",
+        "x": 4800,
+        "y": 18578,
+        "width": 11430,
+        "depth": 16078
+      },
+      "roomCount": 14
+    },
+    {
+      "id": "vce-3",
+      "name": "Flat 3 · 3 BHK West 2120",
+      "type": "3 BHK",
+      "areaSqft": 2120,
+      "facing": "West",
+      "layout": {
+        "flatId": "vce-3",
+        "x": 17730,
+        "y": 18578,
+        "width": 11430,
+        "depth": 16078
+      },
+      "roomCount": 14
+    }
+  ]
+}

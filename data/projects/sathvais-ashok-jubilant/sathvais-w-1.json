@@ -1,0 +1,320 @@
+{
+  "id": "sathvais-w-1",
+  "name": "Flat 1 · 3 BHK West",
+  "type": "3 BHK",
+  "areaSqft": 1575,
+  "facing": "West",
+  "rooms": [
+    {
+      "id": "living",
+      "name": "Living hall",
+      "kind": "living",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 3353,
+        "height": 5372
+      }
+    },
+    {
+      "id": "bed-2",
+      "name": "Bedroom 2",
+      "kind": "bedroom",
+      "rect": {
+        "x": 3353,
+        "y": 0,
+        "width": 3353,
+        "height": 3353
+      }
+    },
+    {
+      "id": "toilet-1",
+      "name": "Toilet 1",
+      "kind": "bath",
+      "rect": {
+        "x": 6706,
+        "y": 0,
+        "width": 1219,
+        "height": 2362
+      }
+    },
+    {
+      "id": "bed-3",
+      "name": "Bedroom 3",
+      "kind": "bedroom",
+      "rect": {
+        "x": 7925,
+        "y": 0,
+        "width": 3467,
+        "height": 3353
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining hall",
+      "kind": "dining",
+      "rect": {
+        "x": 0,
+        "y": 5372,
+        "width": 3315,
+        "height": 2972
+      }
+    },
+    {
+      "id": "master",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 3315,
+        "y": 5372,
+        "width": 3353,
+        "height": 3962
+      }
+    },
+    {
+      "id": "toilet-2",
+      "name": "Toilet 2",
+      "kind": "bath",
+      "rect": {
+        "x": 6668,
+        "y": 5372,
+        "width": 1219,
+        "height": 2362
+      }
+    },
+    {
+      "id": "toilet-3",
+      "name": "Toilet 3",
+      "kind": "bath",
+      "rect": {
+        "x": 7887,
+        "y": 5372,
+        "width": 1219,
+        "height": 2362
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 0,
+        "y": 9334,
+        "width": 3404,
+        "height": 2553
+      }
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "kind": "utility",
+      "rect": {
+        "x": 3404,
+        "y": 9334,
+        "width": 2134,
+        "height": 1524
+      }
+    },
+    {
+      "id": "balcony",
+      "name": "Sit-out",
+      "kind": "balcony",
+      "rect": {
+        "x": 5538,
+        "y": 9334,
+        "width": 1524,
+        "height": 2819
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "living-door",
+      "type": "door",
+      "roomId": "living",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "living-window",
+      "type": "window",
+      "roomId": "living",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "bed-2-door",
+      "type": "door",
+      "roomId": "bed-2",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-2-window",
+      "type": "window",
+      "roomId": "bed-2",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-1-door",
+      "type": "door",
+      "roomId": "toilet-1",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-1-vent",
+      "type": "window",
+      "roomId": "toilet-1",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "bed-3-door",
+      "type": "door",
+      "roomId": "bed-3",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bed-3-window",
+      "type": "window",
+      "roomId": "bed-3",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "dining-door",
+      "type": "door",
+      "roomId": "dining",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "dining-window",
+      "type": "window",
+      "roomId": "dining",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "master-door",
+      "type": "door",
+      "roomId": "master",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "master-window",
+      "type": "window",
+      "roomId": "master",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "toilet-2-door",
+      "type": "door",
+      "roomId": "toilet-2",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-2-vent",
+      "type": "window",
+      "roomId": "toilet-2",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "toilet-3-door",
+      "type": "door",
+      "roomId": "toilet-3",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "toilet-3-vent",
+      "type": "window",
+      "roomId": "toilet-3",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "utility-door",
+      "type": "door",
+      "roomId": "utility",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    }
+  ],
+  "layout": {
+    "flatId": "sathvais-w-1",
+    "x": 17692,
+    "y": 15721,
+    "width": 11392,
+    "depth": 12153
+  },
+  "slug": "sathvais-ashok-jubilant"
+}

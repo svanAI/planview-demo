@@ -1,0 +1,249 @@
+{
+  "id": "ramky-2bhk-1310",
+  "name": "Unit A · 2 BHK",
+  "type": "2 BHK",
+  "areaSqft": 1310,
+  "facing": "East",
+  "rooms": [
+    {
+      "id": "living",
+      "name": "Living",
+      "kind": "living",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 3353,
+        "height": 5410
+      }
+    },
+    {
+      "id": "c-toilet",
+      "name": "Common toilet",
+      "kind": "bath",
+      "rect": {
+        "x": 3353,
+        "y": 0,
+        "width": 1524,
+        "height": 2438
+      }
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 4877,
+        "y": 0,
+        "width": 3353,
+        "height": 3200
+      }
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "kind": "dining",
+      "rect": {
+        "x": 8230,
+        "y": 0,
+        "width": 3734,
+        "height": 3048
+      }
+    },
+    {
+      "id": "m-bedroom",
+      "name": "Master bedroom",
+      "kind": "bedroom",
+      "rect": {
+        "x": 0,
+        "y": 5410,
+        "width": 3658,
+        "height": 4267
+      }
+    },
+    {
+      "id": "m-toilet",
+      "name": "Master toilet",
+      "kind": "bath",
+      "rect": {
+        "x": 3658,
+        "y": 5410,
+        "width": 1524,
+        "height": 2438
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "kind": "kitchen",
+      "rect": {
+        "x": 5182,
+        "y": 5410,
+        "width": 3048,
+        "height": 2210
+      }
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "kind": "utility",
+      "rect": {
+        "x": 8230,
+        "y": 5410,
+        "width": 3048,
+        "height": 1143
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "living-door",
+      "type": "door",
+      "roomId": "living",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "living-window",
+      "type": "window",
+      "roomId": "living",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "c-toilet-door",
+      "type": "door",
+      "roomId": "c-toilet",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "c-toilet-vent",
+      "type": "window",
+      "roomId": "c-toilet",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "bedroom-door",
+      "type": "door",
+      "roomId": "bedroom",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "bedroom-window",
+      "type": "window",
+      "roomId": "bedroom",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "dining-door",
+      "type": "door",
+      "roomId": "dining",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "dining-window",
+      "type": "window",
+      "roomId": "dining",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "m-bedroom-door",
+      "type": "door",
+      "roomId": "m-bedroom",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "m-bedroom-window",
+      "type": "window",
+      "roomId": "m-bedroom",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "m-toilet-door",
+      "type": "door",
+      "roomId": "m-toilet",
+      "side": "east",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "m-toilet-vent",
+      "type": "window",
+      "roomId": "m-toilet",
+      "side": "north",
+      "offsetMm": 200,
+      "widthMm": 600,
+      "heightMm": 600,
+      "sillMm": 1500
+    },
+    {
+      "id": "kitchen-door",
+      "type": "door",
+      "roomId": "kitchen",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    },
+    {
+      "id": "kitchen-window",
+      "type": "window",
+      "roomId": "kitchen",
+      "side": "north",
+      "offsetMm": 400,
+      "widthMm": 1200,
+      "heightMm": 1350,
+      "sillMm": 900
+    },
+    {
+      "id": "utility-door",
+      "type": "door",
+      "roomId": "utility",
+      "side": "south",
+      "offsetMm": 300,
+      "widthMm": 900,
+      "heightMm": 2100
+    }
+  ],
+  "layout": {
+    "flatId": "ramky-2bhk-1310",
+    "x": 4800,
+    "y": 1915,
+    "width": 11964,
+    "depth": 9677
+  },
+  "slug": "ramky-one-genext"
+}

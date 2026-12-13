@@ -1,0 +1,125 @@
+{
+  "projects": [
+    {
+      "slug": "srk-river-front",
+      "name": "SRK River Front Residency",
+      "developer": "SRK Developers",
+      "area": "Nagole",
+      "status": "Under construction",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Typical floor plan with printed sizes",
+      "source": "SquareYards + floor plan"
+    },
+    {
+      "slug": "jubilee-shubha-tulasi",
+      "name": "Jubilee Shubha Tulasi",
+      "developer": "Jubilee Infratech",
+      "area": "Nagole",
+      "status": "Under construction",
+      "type": "3 BHK",
+      "tour": true,
+      "planStatus": "Typical floor plan with printed sizes",
+      "source": "SquareYards + floor plan"
+    },
+    {
+      "slug": "pristinia-2bhk",
+      "name": "Rajapushpa Pristinia · 2 BHK",
+      "developer": "Rajapushpa Properties",
+      "area": "Hyderabad",
+      "status": "Under construction",
+      "type": "2 BHK",
+      "tour": true,
+      "planStatus": "Unit plan traced (demo)",
+      "source": "Developer brochure"
+    },
+    {
+      "slug": "aishwarya-varamala",
+      "name": "Aishwarya Varamala",
+      "developer": "Aishwarya Builders & Developers",
+      "area": "Nagole",
+      "status": "Under construction · possession Jan 2027",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Typical floor plan with printed sizes",
+      "source": "SquareYards + floor plan"
+    },
+    {
+      "slug": "vasavi-crown-east",
+      "name": "Vasavi Crown East",
+      "developer": "Vasavi Group",
+      "area": "Uppal",
+      "status": "Under construction · possession Mar 2028",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Published 3 BHK 2120 unit plan with printed sizes (four of ten homes)",
+      "source": "Developer unit plan"
+    },
+    {
+      "slug": "vasavi-metropolis",
+      "name": "Vasavi Metropolis",
+      "developer": "Vasavi Group",
+      "area": "Uppal",
+      "status": "Under construction",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Brochure unit plans with printed sizes (representative floor)",
+      "source": "Developer brochure"
+    },
+    {
+      "slug": "csr-ashvattha",
+      "name": "CSR Ashvattha",
+      "developer": "CSR Estates",
+      "area": "Uppal",
+      "status": "Under construction · possession Jul 2030",
+      "type": "3 & 4 BHK",
+      "tour": true,
+      "planStatus": "Brochure unit plans with printed sizes",
+      "source": "Developer brochure"
+    },
+    {
+      "slug": "ramky-one-genext",
+      "name": "Ramky One Genext",
+      "developer": "Ramky Estates",
+      "area": "Uppal",
+      "status": "Under construction",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Unit plans with printed sizes (representative floor)",
+      "source": "MagicBricks unit plans"
+    },
+    {
+      "slug": "rohitha-arjun-brundavanam",
+      "name": "Rohitha Arjun Brundavanam",
+      "developer": "Rohitha Sai Developers",
+      "area": "Boduppal",
+      "status": "Under construction",
+      "type": "2 & 3 BHK",
+      "tour": false,
+      "planStatus": "Plan not published, acquiring",
+      "source": "SquareYards"
+    },
+    {
+      "slug": "sathvais-ashok-jubilant",
+      "name": "Sathvais Ashok Jubilant",
+      "developer": "Sathvais",
+      "area": "Medipalli",
+      "status": "Under construction",
+      "type": "3 BHK",
+      "tour": true,
+      "planStatus": "Brochure floor plan with printed sizes (five of six homes)",
+      "source": "Developer brochure"
+    },
+    {
+      "slug": "megha-sreevenam",
+      "name": "Megha Sreevenam",
+      "developer": "Megha",
+      "area": "Medipalli",
+      "status": "Under construction",
+      "type": "2 & 3 BHK",
+      "tour": true,
+      "planStatus": "Brochure floor plan with printed sizes",
+      "source": "Developer brochure"
+    }
+  ]
+}

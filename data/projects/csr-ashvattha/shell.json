@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "slug": "csr-ashvattha",
+  "project": {
+    "name": "CSR Ashvattha",
+    "developer": "CSR Estates",
+    "area": "Uppal, Hyderabad",
+    "status": "Under construction · possession Jul 2030",
+    "description": "Thirteen homes per floor from the second to the thirty-third, each plan printed with room sizes in the developer brochure.",
+    "source": "CSR Ashvattha developer brochure (2026-01) unit plans: csrashvattha.com/wp-content/uploads/2026/01/brochure.pdf.",
+    "planStatus": "Brochure unit plans with printed sizes"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "CSR Ashvattha",
+    "floors": 32,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 43090,
+      "depthMm": 113535
+    },
+    "core": {
+      "x": 1000,
+      "y": 55768,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "csr-9",
+      "csr-10",
+      "csr-11",
+      "csr-12",
+      "csr-4",
+      "csr-5",
+      "csr-7",
+      "csr-8",
+      "csr-1",
+      "csr-3",
+      "csr-2",
+      "csr-13",
+      "csr-6"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "NGRI Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Uppal bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Genesys Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Uppal lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "csr-9",
+      "name": "Flat 9 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1985,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-9",
+        "x": 4838,
+        "y": 5089,
+        "width": 11354,
+        "depth": 12929
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-10",
+      "name": "Flat 10 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1985,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-10",
+        "x": 17768,
+        "y": 5089,
+        "width": 11354,
+        "depth": 12929
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-11",
+      "name": "Flat 11 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1985,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-11",
+        "x": 30698,
+        "y": 5089,
+        "width": 11354,
+        "depth": 12929
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-12",
+      "name": "Flat 12 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1985,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-12",
+        "x": 4838,
+        "y": 27696,
+        "width": 11354,
+        "depth": 12929
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-4",
+      "name": "Flat 4 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 2150,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-4",
+        "x": 17768,
+        "y": 26922,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-5",
+      "name": "Flat 5 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 2150,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-5",
+        "x": 30698,
+        "y": 26922,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-7",
+      "name": "Flat 7 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 2150,
+      "facing": "West",
+      "layout": {
+        "flatId": "csr-7",
+        "x": 4838,
+        "y": 49529,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-8",
+      "name": "Flat 8 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 2180,
+      "facing": "East",
+      "layout": {
+        "flatId": "csr-8",
+        "x": 17768,
+        "y": 49529,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-1",
+      "name": "Flat 1 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 2180,
+      "facing": "West",
+      "layout": {
+        "flatId": "csr-1",
+        "x": 30698,
+        "y": 49529,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-3",
+      "name": "Flat 3 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 2180,
+      "facing": "West",
+      "layout": {
+        "flatId": "csr-3",
+        "x": 4838,
+        "y": 72136,
+        "width": 11354,
+        "depth": 14477
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-2",
+      "name": "Flat 2 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 2325,
+      "facing": "West",
+      "layout": {
+        "flatId": "csr-2",
+        "x": 17730,
+        "y": 71527,
+        "width": 11430,
+        "depth": 15696
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "csr-13",
+      "name": "Flat 13 · 3 BHK North",
+      "type": "3 BHK",
+      "areaSqft": 2625,
+      "facing": "North",
+      "layout": {
+        "flatId": "csr-13",
+        "x": 30698,
+        "y": 71616,
+        "width": 11354,
+        "depth": 15518
+      },
+      "roomCount": 12
+    },
+    {
+      "id": "csr-6",
+      "name": "Flat 6 · 4 BHK North",
+      "type": "4 BHK",
+      "areaSqft": 3515,
+      "facing": "North",
+      "layout": {
+        "flatId": "csr-6",
+        "x": 4889,
+        "y": 91428,
+        "width": 11252,
+        "depth": 21107
+      },
+      "roomCount": 15
+    }
+  ]
+}

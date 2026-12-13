@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "slug": "megha-sreevenam",
+  "project": {
+    "name": "Megha Sreevenam",
+    "developer": "Megha Developers",
+    "area": "Medipalli, Hyderabad",
+    "status": "Under construction",
+    "description": "Twenty-five homes, three per floor. The tour models the typical floor across eight floors from the printed 101, 102 and 103 plans.",
+    "source": "Megha Sreevenam developer brochure floor plan: meghadevelopers.com/brochures/sreevenam.pdf.",
+    "planStatus": "Brochure floor plan with printed sizes"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Megha Sreevenam",
+    "floors": 8,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17497,
+      "depthMm": 39287
+    },
+    "core": {
+      "x": 1000,
+      "y": 18644,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "megha-101",
+      "megha-102",
+      "megha-103"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "NGRI Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Uppal bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "DSL Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Medipalli lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "megha-101",
+      "name": "Flat 101 · 3 BHK",
+      "type": "3 BHK",
+      "areaSqft": 1377,
+      "facing": "East",
+      "layout": {
+        "flatId": "megha-101",
+        "x": 5239,
+        "y": 1000,
+        "width": 10820,
+        "depth": 11429
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "megha-102",
+      "name": "Flat 102 · 2 BHK",
+      "type": "2 BHK",
+      "areaSqft": 1296,
+      "facing": "West",
+      "layout": {
+        "flatId": "megha-102",
+        "x": 4800,
+        "y": 15624,
+        "width": 11697,
+        "depth": 8039
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "megha-103",
+      "name": "Flat 103 · 3 BHK",
+      "type": "3 BHK",
+      "areaSqft": 1377,
+      "facing": "East",
+      "layout": {
+        "flatId": "megha-103",
+        "x": 5162,
+        "y": 27449,
+        "width": 10974,
+        "depth": 10248
+      },
+      "roomCount": 8
+    }
+  ]
+}

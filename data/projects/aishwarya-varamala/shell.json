@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "slug": "aishwarya-varamala",
+  "project": {
+    "name": "Aishwarya Varamala",
+    "developer": "Aishwarya Builders & Developers",
+    "area": "Nagole, Hyderabad",
+    "status": "Under construction · possession Jan 2027",
+    "description": "Fifteen homes, three per floor, on a Nagole lane; the typical floor plan prints every room size.",
+    "source": "SquareYards project page (2026-12-13) + captured typical floor and unit plans: data/captures/projects/aishwarya-varamala/.",
+    "planStatus": "Typical floor plan with printed sizes"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Aishwarya Varamala",
+    "floors": 5,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17688,
+      "depthMm": 44090
+    },
+    "core": {
+      "x": 1000,
+      "y": 21045,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "aishwarya-3bhk-east",
+      "aishwarya-2bhk-west-a",
+      "aishwarya-2bhk-west-b"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Nagole Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Nagole bus stop",
+      "kind": "transport"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Suraj Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Nagole lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "aishwarya-3bhk-east",
+      "name": "Flat 1 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1700,
+      "facing": "East",
+      "layout": {
+        "flatId": "aishwarya-3bhk-east",
+        "x": 4800,
+        "y": 1000,
+        "width": 11888,
+        "depth": 13030
+      },
+      "roomCount": 9
+    },
+    {
+      "id": "aishwarya-2bhk-west-a",
+      "name": "Flat 2 · 2 BHK West",
+      "type": "2 BHK",
+      "areaSqft": 1250,
+      "facing": "West",
+      "layout": {
+        "flatId": "aishwarya-2bhk-west-a",
+        "x": 5220,
+        "y": 17378,
+        "width": 11049,
+        "depth": 9334
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "aishwarya-2bhk-west-b",
+      "name": "Flat 3 · 2 BHK West",
+      "type": "2 BHK",
+      "areaSqft": 1250,
+      "facing": "West",
+      "layout": {
+        "flatId": "aishwarya-2bhk-west-b",
+        "x": 5220,
+        "y": 31908,
+        "width": 11049,
+        "depth": 9334
+      },
+      "roomCount": 8
+    }
+  ]
+}

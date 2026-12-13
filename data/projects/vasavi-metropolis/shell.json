@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "slug": "vasavi-metropolis",
+  "project": {
+    "name": "Vasavi Metropolis",
+    "developer": "Vasavi Group",
+    "area": "Uppal, Hyderabad",
+    "status": "Under construction",
+    "description": "A 2B + stilt + 17-floor project. This tour shows the eight published 2 and 3 BHK unit plans on a representative floor, each with printed room sizes.",
+    "source": "Vasavi Metropolis developer brochure unit plans (property.magicbricks.com microsite, 2026-12-13).",
+    "planStatus": "Brochure unit plans with printed sizes (representative floor)"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Vasavi Metropolis",
+    "floors": 17,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 30160,
+      "depthMm": 63808
+    },
+    "core": {
+      "x": 1000,
+      "y": 30904,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "vm-1945-e",
+      "vm-1945-w",
+      "vm-1630-e",
+      "vm-1630-w",
+      "vm-1380-e",
+      "vm-1380-w",
+      "vm-1195-n",
+      "vm-1065-n"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Uppal Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "NGRI Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Uppal bus depot",
+      "kind": "transport"
+    },
+    {
+      "name": "Genesys Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Uppal lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "vm-1945-e",
+      "name": "A1 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1945,
+      "facing": "East",
+      "layout": {
+        "flatId": "vm-1945-e",
+        "x": 5029,
+        "y": 2829,
+        "width": 10972,
+        "depth": 10669
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "vm-1945-w",
+      "name": "A2 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 1945,
+      "facing": "West",
+      "layout": {
+        "flatId": "vm-1945-w",
+        "x": 17959,
+        "y": 1000,
+        "width": 10972,
+        "depth": 14327
+      },
+      "roomCount": 11
+    },
+    {
+      "id": "vm-1630-e",
+      "name": "B1 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1630,
+      "facing": "East",
+      "layout": {
+        "flatId": "vm-1630-e",
+        "x": 5562,
+        "y": 19114,
+        "width": 9907,
+        "depth": 9754
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "vm-1630-w",
+      "name": "B2 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 1630,
+      "facing": "West",
+      "layout": {
+        "flatId": "vm-1630-w",
+        "x": 17730,
+        "y": 19114,
+        "width": 11430,
+        "depth": 9754
+      },
+      "roomCount": 10
+    },
+    {
+      "id": "vm-1380-e",
+      "name": "A3 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1380,
+      "facing": "East",
+      "layout": {
+        "flatId": "vm-1380-e",
+        "x": 5232,
+        "y": 34331,
+        "width": 10566,
+        "depth": 10974
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "vm-1380-w",
+      "name": "B3 · 3 BHK West",
+      "type": "3 BHK",
+      "areaSqft": 1380,
+      "facing": "West",
+      "layout": {
+        "flatId": "vm-1380-w",
+        "x": 17934,
+        "y": 35093,
+        "width": 11023,
+        "depth": 9450
+      },
+      "roomCount": 7
+    },
+    {
+      "id": "vm-1195-n",
+      "name": "C1 · 2 BHK North",
+      "type": "2 BHK",
+      "areaSqft": 1195,
+      "facing": "North",
+      "layout": {
+        "flatId": "vm-1195-n",
+        "x": 5181,
+        "y": 51619,
+        "width": 10668,
+        "depth": 8052
+      },
+      "roomCount": 8
+    },
+    {
+      "id": "vm-1065-n",
+      "name": "C2 · 2 BHK North",
+      "type": "2 BHK",
+      "areaSqft": 1065,
+      "facing": "North",
+      "layout": {
+        "flatId": "vm-1065-n",
+        "x": 18428,
+        "y": 51060,
+        "width": 10034,
+        "depth": 9169
+      },
+      "roomCount": 6
+    }
+  ]
+}

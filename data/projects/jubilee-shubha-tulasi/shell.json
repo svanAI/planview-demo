@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "slug": "jubilee-shubha-tulasi",
+  "project": {
+    "name": "Jubilee Shubha Tulasi",
+    "developer": "Jubilee Infratech",
+    "area": "Nagole, Hyderabad",
+    "status": "Under construction",
+    "description": "Ten 3 BHK homes, two per floor, on a quiet Nagole lane.",
+    "source": "SquareYards project page (2026-12-13) + captured typical floor plan: data/captures/projects/jubilee-shubha-tulasi/.",
+    "planStatus": "Typical floor plan + unit plans captured"
+  },
+  "focus": {
+    "northDeg": 0,
+    "verified": true,
+    "note": "North verified from the brochure floor plan compass; the plan is drawn north-up."
+  },
+  "tower": {
+    "name": "Jubilee Shubha Tulasi",
+    "floors": 5,
+    "floorHeightMm": 3000,
+    "plate": {
+      "widthMm": 17636,
+      "depthMm": 30526
+    },
+    "core": {
+      "x": 1000,
+      "y": 14263,
+      "width": 3000,
+      "depth": 2000
+    },
+    "flatsPerFloor": [
+      "jubilee-3bhk-east",
+      "jubilee-3bhk-north"
+    ]
+  },
+  "defaultCeilingHeightMm": 3000,
+  "nearby": [
+    {
+      "name": "Nagole Metro",
+      "kind": "metro"
+    },
+    {
+      "name": "L B Nagar bus station",
+      "kind": "transport"
+    },
+    {
+      "name": "Kamineni Hospital",
+      "kind": "hospital"
+    },
+    {
+      "name": "Suraj Mall",
+      "kind": "mall"
+    },
+    {
+      "name": "Nagole lake",
+      "kind": "park"
+    }
+  ],
+  "flats": [
+    {
+      "id": "jubilee-3bhk-east",
+      "name": "Flat 1 · 3 BHK East",
+      "type": "3 BHK",
+      "areaSqft": 1825,
+      "facing": "East",
+      "layout": {
+        "flatId": "jubilee-3bhk-east",
+        "x": 4876,
+        "y": 2956,
+        "width": 11684,
+        "depth": 9601
+      },
+      "roomCount": 9
+    },
+    {
+      "id": "jubilee-3bhk-north",
+      "name": "Flat 2 · 3 BHK North",
+      "type": "3 BHK",
+      "areaSqft": 1840,
+      "facing": "North",
+      "layout": {
+        "flatId": "jubilee-3bhk-north",
+        "x": 4800,
+        "y": 16013,
+        "width": 11836,
+        "depth": 13513
+      },
+      "roomCount": 11
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>planview · Trace</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/trace.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@planview/spec": "./packages/spec/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body class="trace-body">
+    <header class="trace-bar">
+      <div class="trace-brand">
+        <span class="trace-mark">planview</span>
+        <span class="trace-mode">Trace</span>
+      </div>
+      <p class="trace-status" id="traceStatus">0 rooms · north not verified</p>
+      <div class="trace-actions">
+        <button class="pill" id="undoBtn" type="button" title="Undo (⌘Z)">Undo</button>
+        <button class="pill" id="openSpecBtn" type="button">Open Spec…</button>
+        <input type="file" id="specInput" accept="application/json,.json" hidden />
+        <button class="pill" id="loadExampleBtn" type="button">Load demo Spec</button>
+        <button class="cta" id="saveBtn" type="button">Validate &amp; save Spec</button>
+      </div>
+    </header>
+
+    <main class="trace-main">
+      <aside class="panel" aria-label="Trace controls">
+        <section class="panel-section">
+          <h2>Brochure</h2>
+          <div class="row">
+            <button class="pill wide" id="chooseImageBtn" type="button">Open brochure image…</button>
+            <input type="file" id="imageInput" accept="image/*" hidden />
+          </div>
+          <p class="fine" id="imageName">No image loaded — drawing works without one.</p>
+          <label class="field">
+            <span>Image width</span>
+            <input id="imageWidth" type="text" inputmode="text" value="40'0&quot;" aria-label="Image width in feet and inches" />
+          </label>
+          <p class="fine">Calibrate once: measure the plan's widest wall on the brochure and type it here. Everything you draw is stored in millimetres.</p>
+        </section>
+
+        <section class="panel-section">
+          <h2>Project &amp; flat</h2>
+          <div class="grid2">
+            <label class="field"><span>Project</span><input id="projectName" type="text" placeholder="Aparna Moonstone" /></label>
+            <label class="field"><span>Developer</span><input id="projectDeveloper" type="text" placeholder="Aparna Constructions" /></label>
+          </div>
+          <label class="field"><span>Source</span><input id="projectSource" type="text" placeholder="Brochure page 4 (developer site, captured 2026-12-12)" /></label>
+          <div class="grid2">
+            <label class="field"><span>Flat name</span><input id="flatName" type="text" placeholder="A-1204" /></label>
+            <label class="field"><span>Flat id (URL)</span><input id="flatId" type="text" placeholder="a-1204" /></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>Type</span><input id="flatType" type="text" placeholder="3 BHK" /></label>
+            <label class="field"><span>Area (sq ft)</span><input id="flatArea" type="number" min="0" placeholder="1075" /></label>
+          </div>
+          <label class="field"><span>Flat position</span><input id="flatPosition" type="text" placeholder="Tower A, 12th floor, north-east" /></label>
+        </section>
+
+        <section class="panel-section">
+          <h2>Ceilings &amp; orientation</h2>
+          <div class="grid2">
+            <label class="field"><span>Default ceiling</span><input id="defaultCeiling" type="text" value="9'6&quot;" /></label>
+            <label class="field"><span>North angle (°)</span><input id="northDeg" type="number" min="0" max="360" step="1" value="0" /></label>
+          </div>
+          <label class="check">
+            <input id="northVerified" type="checkbox" />
+            <span>I checked the brochure's north arrow. Plan-up is north at 0° (or the angle above).</span>
+          </label>
+          <p class="fine warn" id="northWarn">Unverified orientation cannot be saved — sunlight and orientation claims depend on it.</p>
+        </section>
+
+        <section class="panel-section">
+          <h2>Rooms <span class="count" id="roomCount">0</span></h2>
+          <ul class="room-list" id="roomList"></ul>
+          <p class="fine">Drag on the plan to draw a room rectangle. Drawings snap to right angles, the 100&nbsp;mm grid, and neighbouring walls.</p>
+        </section>
+
+        <section class="panel-section" id="roomEditor" hidden>
+          <h2>Selected room</h2>
+          <div class="grid2">
+            <label class="field"><span>Name</span><input id="roomName" type="text" /></label>
+            <label class="field"><span>Kind</span>
+              <select id="roomKind">
+                <option value="living">Living</option>
+                <option value="dining">Dining</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="bedroom">Bedroom</option>
+                <option value="bath">Bath</option>
+                <option value="balcony">Balcony</option>
+                <option value="utility">Utility</option>
+                <option value="corridor">Corridor</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>Width</span><input id="roomWidth" type="text" inputmode="text" /></label>
+            <label class="field"><span>Height</span><input id="roomHeight" type="text" inputmode="text" /></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>X position</span><input id="roomX" type="text" inputmode="text" /></label>
+            <label class="field"><span>Y position</span><input id="roomY" type="text" inputmode="text" /></label>
+          </div>
+          <label class="field"><span>Ceiling override (blank = default)</span><input id="roomCeiling" type="text" placeholder="9'6&quot;" /></label>
+          <div class="row">
+            <button class="pill danger" id="deleteRoomBtn" type="button">Delete room</button>
+          </div>
+          <p class="fine error" id="roomError" hidden></p>
+
+          <h3>Openings</h3>
+          <div class="grid2">
+            <label class="field"><span>Wall</span>
+              <select id="openingSide">
+                <option value="north">North (top)</option>
+                <option value="south">South (bottom)</option>
+                <option value="east">East (right)</option>
+                <option value="west">West (left)</option>
+              </select>
+            </label>
+            <label class="field"><span>Type</span>
+              <select id="openingType">
+                <option value="door">Door</option>
+                <option value="window">Window</option>
+                <option value="balcony">Balcony door</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid3">
+            <label class="field"><span>Offset</span><input id="openingOffset" type="text" value="2'0&quot;" /></label>
+            <label class="field"><span>Width</span><input id="openingWidth" type="text" value="3'0&quot;" /></label>
+            <label class="field"><span>Height</span><input id="openingHeight" type="text" value="7'0&quot;" /></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>Sill (windows)</span><input id="openingSill" type="text" placeholder="2'11&quot;" /></label>
+            <div class="row end">
+              <button class="pill" id="addOpeningBtn" type="button">Add opening</button>
+            </div>
+          </div>
+          <ul class="opening-list" id="openingList"></ul>
+          <p class="fine error" id="openingError" hidden></p>
+        </section>
+
+        <section class="panel-section">
+          <h2>Save</h2>
+          <div class="row">
+            <button class="cta wide" id="saveBtnPanel" type="button">Validate &amp; save Spec</button>
+          </div>
+          <p class="fine" id="saveStatus" role="status">Saving runs the same validator the tour uses. An invalid Spec is never saved.</p>
+          <p class="fine">Checked by the shared validator; the same file is what the demo consumes.</p>
+        </section>
+      </aside>
+
+      <section class="canvas-wrap" id="canvasWrap">
+        <canvas id="traceCanvas" aria-label="Brochure tracing canvas"></canvas>
+        <div class="canvas-hint" id="canvasHint">Drag to draw a room · Space-drag to pan · Scroll to zoom · ⌘Z undo · Delete removes</div>
+        <div class="canvas-empty" id="canvasEmpty">
+          <p><strong>Open a brochure image</strong> to trace over it.</p>
+          <p>No image? Draw directly — dimensions are typed, not measured from the picture.</p>
+        </div>
+        <div class="canvas-scale" id="canvasScale" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/trace.js"></script>
+  </body>
+</html>
