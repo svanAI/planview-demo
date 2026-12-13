@@ -41,7 +41,7 @@
 .project-card.no-image .project-thumb { aspect-ratio: auto; min-height: 72px; }
 .project-card.no-image .project-thumb .placeholder { max-width: 12ch; }
 .project-thumb .placeholder { font-size: 12px; color: var(--muted); text-align: center; padding: 12px; line-height: 1.45; }
-.project-body { min-width: 0; display: flex; flex-direction: column; padding: 14px 14px 14px 0; }
+.project-body { min-width: 0; display: flex; flex-direction: column; padding: 16px 16px; }
 .project-area { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
 .project-card h2 { margin: 4px 0 2px; font-size: 18px; letter-spacing: -0.01em; }
 .project-dev { margin: 0 0 8px; color: var(--ink-soft); font-size: 13px; }

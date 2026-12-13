@@ -8,10 +8,12 @@
     <meta name="description" content="A true-to-plan 3D tour of a real project: tower, floors, flats and rooms." />
     <link rel="stylesheet" href="./src/styles.css" />
     <link rel="stylesheet" href="./src/project.css" />
+    <link rel="modulepreload" href="./vendor/three.module.min.js" />
+    <link rel="modulepreload" href="./vendor/three.core.min.js" />
     <script type="importmap">
       {
         "imports": {
-          "three": "./vendor/three.module.js",
+          "three": "./vendor/three.module.min.js",
           "three/addons/": "./vendor/addons/",
           "@planview/spec": "./packages/spec/src/index.js"
         }
@@ -43,13 +45,60 @@
       </section>
 
       <div class="tour-layer" id="tourLayer" hidden></div>
+      <div class="flat-pins" id="flatPins" hidden aria-label="Flats on this floor"></div>
       <div class="plan-layer project-plan-layer" id="planLayer" hidden role="group" aria-label="Interactive 2D floor plan"></div>
       <div class="loading3d" id="loading3d" hidden role="status"><span class="loading-dot" aria-hidden="true"></span><p>Building the 3D view…</p></div>
 
-      <nav class="floor-rail" id="floorRail" hidden aria-label="Floors"></nav>
-      <div class="compass-chip" id="compassChip" aria-hidden="true" hidden><span>N</span></div>
+      <div class="hud-compass-scale" id="hudCompassScale" hidden>
+        <div class="compass-chip" id="compassChip" aria-hidden="true">
+          <svg class="compass-arrow" id="compassArrow" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12,3 15.5,12 12,10.5 8.5,12" fill="currentColor" class="compass-n" />
+            <polygon points="12,21 15.5,12 12,13.5 8.5,12" fill="currentColor" class="compass-s" />
+          </svg>
+          <span>N</span>
+        </div>
+        <div class="scale-bar" id="scaleBar" aria-hidden="true">
+          <span class="scale-line" id="scaleLine"></span>
+          <span class="scale-label" id="scaleLabel">10 m</span>
+        </div>
+      </div>
 
-      <div class="hint" id="hint" hidden><span class="hint-icon" aria-hidden="true">✥</span>Drag to look around · pinch or scroll to zoom</div>
+      <div class="sun-hud" id="sunHud" hidden>
+        <button class="pill small sun-toggle" id="sunToggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="sunPopover">
+          <svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" /></svg>
+          <span id="sunLabel">Daylight</span>
+        </button>
+        <div class="sun-popover" id="sunPopover" hidden role="group" aria-label="Time of day solar scrubber">
+          <div class="sun-popover-head">
+            <strong id="sunTimeReadout">10:00 AM</strong>
+            <span id="sunBearingReadout">Morning · 122° ESE</span>
+          </div>
+          <input type="range" id="sunRange" min="390" max="1170" step="5" value="600" aria-label="Solar time of day" />
+          <div class="sun-presets" role="group" aria-label="Light presets">
+            <button type="button" class="sun-preset" data-minutes="420">Sunrise</button>
+            <button type="button" class="sun-preset" data-minutes="600">Daylight</button>
+            <button type="button" class="sun-preset" data-minutes="740">Noon</button>
+            <button type="button" class="sun-preset" data-minutes="1050">Evening</button>
+            <button type="button" class="sun-preset" data-minutes="1140">Dusk</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="walk-minimap" id="walkMinimap" hidden>
+        <svg id="minimapSvg" role="img" aria-label="Flat floorplan minimap: tap any room to walk there"></svg>
+      </div>
+
+      <div class="walk-stick" id="walkStick" hidden role="application" aria-label="Drag thumbstick to walk">
+        <span class="walk-stick-ring" aria-hidden="true"></span>
+        <span class="walk-stick-knob" id="walkStickKnob" aria-hidden="true"></span>
+      </div>
+
+      <nav class="floor-rail" id="floorRail" hidden aria-label="Floors"></nav>
+
+      <div class="hint" id="hint" hidden>
+        <svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20" /></svg>
+        <span id="hintText">Drag to look around · pinch or scroll to zoom</span>
+      </div>
 
       <div class="flat-bar" id="flatBar" hidden>
         <div class="flat-bar-head">
@@ -60,7 +109,8 @@
         <div class="flat-bar-actions">
           <button class="pill small" id="allFlatsBtn" type="button">All flats</button>
           <button class="pill small" id="buildingBtn" type="button">Building</button>
-          <button class="pill small" id="sunToggle" type="button" aria-pressed="false">☀ <span id="sunLabel">Daylight</span></button>
+          <button class="pill small" id="furnishBtn" type="button" aria-pressed="true">Furnished</button>
+          <button class="pill small exit-walk-btn" id="exitWalkBtn" type="button" hidden>Exit walk</button>
         </div>
         <div class="room-chips" id="roomChips" role="group" aria-label="Rooms"></div>
       </div>

@@ -16,9 +16,10 @@
         <a href="#problem">Why</a>
         <a href="#how">How</a>
         <a href="#scale">Every scale</a>
+        <a href="#light">Light</a>
         <a href="./work.html">Our work</a>
       </nav>
-      <a class="cta nav-cta" id="navWhatsapp" href="https://wa.me/?text=Hi%20planview%2C%20I%27d%20like%20a%203D%20walkthrough." target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="cta cta-book nav-cta" id="navBook" href="#contact">Book a call</a>
     </header>
 
     <main>
@@ -30,11 +31,11 @@
             <a class="cta" id="heroTour" href="./tour.html?project=srk-river-front">Open a live project</a>
             <a class="pill" href="./work.html">All projects</a>
           </div>
-          <p class="hero-note">No app. No form. One link that opens in the browser your buyer already has.</p>
+          <p class="hero-note">No app. No form. Under 300 KB blueprint — opens fast on mid-range phones.</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-plate" id="heroPlate"></div>
-          <div class="hero-chip">Tower · floor · flat · room</div>
+          <div class="hero-chip">Tower · floor · flat · walk</div>
         </div>
       </section>
 
@@ -47,48 +48,99 @@
         <h2>Read the plan. Build the tower. Send the link.</h2>
         <div class="step-grid">
           <article class="step">
-            <span class="step-num">01</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h10v10M13 10h8M8 14h2" /></svg>
             <h3>Read</h3>
             <p>We read the walls, rooms, doors, windows and printed dimensions from your brochure into one checked Spec. Every number is stored in millimetres; every label stays true to the plan.</p>
           </article>
           <article class="step">
-            <span class="step-num">02</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg>
             <h3>Build</h3>
-            <p>Your Spec generates the tower, the floors, every flat and every room, with orientation-true sun, a compass and a scale. No bespoke modelling per project.</p>
+            <p>Your Spec generates the tower, the floors, every flat and walkable rooms cleanly on WebGL2 — zero bloated 3D files or slow phone downloads.</p>
           </article>
           <article class="step">
-            <span class="step-num">03</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" /><path d="M16 6l-4-4-4 4M12 2v13" /></svg>
             <h3>Share</h3>
-            <p>One WhatsApp link carries the project, the floor, the flat, the room and the light. It opens on a mid-range phone without an app or a download.</p>
+            <p>One WhatsApp link carries the project, the floor, the flat, the room and the light. It opens directly in the browser your buyer already has.</p>
           </article>
         </div>
       </section>
 
       <section class="scale" id="scale">
         <div class="scale-copy">
-          <h2>From one room to the whole township.</h2>
-          <p class="section-lede">Start inside a bedroom, pull back to the floor, the tower, the street and the neighbourhood. The same Spec drives every view, so nothing disagrees with anything else.</p>
+          <h2>From one room to the whole street.</h2>
+          <p class="section-lede">Start inside a bedroom at eye level, pull back to the floor cutaway, the tower, and its street context. One Spec drives every scale cleanly.</p>
           <ul class="scale-list">
-            <li><strong>Home</strong>: rooms, openings, true sizes.</li>
-            <li><strong>Floor</strong>: the typical plate and your flat's place on it.</li>
-            <li><strong>Tower</strong>: every floor, exploded or isolated.</li>
-            <li><strong>Context</strong>: the street, the metro, the landmarks.</li>
+            <li><strong>Home</strong>: rooms, doorways, furnishing and live dimensions.</li>
+            <li><strong>Floor</strong>: the typical plate with clickable flat pins and room walls.</li>
+            <li><strong>Tower</strong>: all floors stacked or exploded cleanly.</li>
+            <li><strong>Context</strong>: the approach road, street trees and verified north.</li>
           </ul>
         </div>
         <div class="scale-visual" aria-hidden="true">
-          <div class="scale-bar"><span>1 home</span><span>1 floor</span><span>1 tower</span><span>1 township</span></div>
+          <svg class="scale-svg" viewBox="0 0 420 260" role="img" aria-label="Progressive architectural scales from room to tower street context">
+            <rect x="8" y="8" width="196" height="118" rx="10" class="scale-panel" />
+            <rect x="24" y="26" width="104" height="72" class="scale-stroke" />
+            <line x1="76" y1="26" x2="76" y2="98" class="scale-stroke" />
+            <line x1="24" y1="62" x2="54" y2="62" class="scale-stroke" />
+            <rect x="34" y="34" width="32" height="20" rx="2" class="scale-fill-sun" />
+            <circle cx="104" cy="64" r="14" class="scale-fill-soft" />
+            <text x="24" y="116" class="scale-tag">1 HOME · EYE-LEVEL WALK</text>
+
+            <rect x="216" y="8" width="196" height="118" rx="10" class="scale-panel" />
+            <rect x="234" y="24" width="160" height="76" class="scale-stroke" />
+            <rect x="238" y="28" width="66" height="68" class="scale-fill-sun" />
+            <rect x="308" y="28" width="22" height="68" class="scale-fill-core" />
+            <rect x="334" y="28" width="56" height="68" class="scale-fill-soft" />
+            <text x="234" y="116" class="scale-tag">2 FLOOR · FLAT CUTAWAY</text>
+
+            <rect x="8" y="136" width="196" height="116" rx="10" class="scale-panel" />
+            <g class="scale-stroke">
+              <polygon points="56,222 106,204 156,222 106,238" class="scale-fill-soft" />
+              <polygon points="56,204 106,186 156,204 106,220" class="scale-fill-sun" />
+              <polygon points="56,186 106,168 156,186 106,202" class="scale-fill-soft" />
+              <polygon points="56,168 106,150 156,168 106,184" class="scale-fill-soft" />
+            </g>
+            <text x="24" y="242" class="scale-tag">3 TOWER · FLOOR RAIL</text>
+
+            <rect x="216" y="136" width="196" height="116" rx="10" class="scale-panel" />
+            <line x1="226" y1="220" x2="402" y2="220" class="scale-road" />
+            <rect x="240" y="176" width="38" height="36" class="scale-fill-core" />
+            <rect x="292" y="152" width="44" height="60" class="scale-fill-sun" />
+            <rect x="350" y="172" width="38" height="40" class="scale-fill-core" />
+            <text x="234" y="242" class="scale-tag">4 CONTEXT · STREET &amp; SUN</text>
+          </svg>
         </div>
       </section>
 
-      <section class="site-context">
-        <div>
-          <h2>Sun, shadows and north, not decoration.</h2>
-          <p class="section-lede">The evening toggle follows the brochure's verified north arrow, so the room that catches the evening light in the tour is the room that catches it on site. The compass and scale bar keep every view honest.</p>
+      <section class="site-context" id="light">
+        <div class="light-copy">
+          <h2>Know the light before a brick is laid.</h2>
+          <p class="section-lede">Every tour follows the brochure’s verified north arrow and true solar path. Scrub the day below to see how west-facing balconies and living rooms catch afternoon sun — and where neighbouring towers cast real shadows.</p>
+          <div class="light-controls">
+            <div class="light-readout-row">
+              <strong id="homeSunTime">10:00 AM</strong>
+              <span id="homeSunMeta">Morning · 44° alt · 122° ESE</span>
+            </div>
+            <input type="range" id="homeSunSlider" min="390" max="1110" step="5" value="600" aria-label="Time of day solar position" />
+          </div>
+          <div class="context-cards" role="group" aria-label="Time of day presets">
+            <button type="button" class="context-card" data-light-min="540" aria-pressed="false">
+              <h3>Morning sun · 09:00 AM</h3>
+              <p>Low eastern light enters kitchens and east bedrooms.</p>
+            </button>
+            <button type="button" class="context-card" data-light-min="740" aria-pressed="false">
+              <h3>High noon · 12:20 PM</h3>
+              <p>Direct zenith checks court glare and balcony overhang depth.</p>
+            </button>
+            <button type="button" class="context-card" data-light-min="1050" aria-pressed="false">
+              <h3>Evening light · 05:30 PM</h3>
+              <p>West living rooms and balconies glow because the plan says west.</p>
+            </button>
+          </div>
         </div>
-        <div class="context-cards">
-          <div class="context-card"><h3>Evening light</h3><p>West rooms glow because the plan says west.</p></div>
-          <div class="context-card"><h3>True north</h3><p>Verified against the brochure before it is trusted.</p></div>
-          <div class="context-card"><h3>Real scale</h3><p>Feet and inches exactly as printed, stored losslessly.</p></div>
+        <div class="light-canvas-wrap">
+          <canvas id="lightCanvas" width="520" height="400" aria-label="Interactive solar azimuth and shadow diagram"></canvas>
+          <p class="light-caption">Sample east-west site at 17.4° N · Verified north up · Real shadow projection</p>
         </div>
       </section>
 
@@ -102,16 +154,28 @@
         <div class="work-grid" id="homeProjects"></div>
       </section>
 
-      <section class="closing">
-        <h2>Send one link on WhatsApp.</h2>
-        <p class="section-lede">No app, no login, no thirty-second download. The buyer opens the tower, walks their floor, and comes back knowing which flat they want.</p>
-        <a class="cta" id="closingWhatsapp" href="https://wa.me/?text=Hi%20planview%2C%20I%27d%20like%20a%203D%20walkthrough." target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+      <section class="closing" id="contact">
+        <div class="closing-intro">
+          <h2>Bring your brochure.<br />Book a 30-minute walkthrough.</h2>
+          <p class="section-lede">Pick a time that suits your sales or marketing team. We’ll review one of your floor plans live and show how quickly buyers walk it in Chrome or Safari from a WhatsApp link.</p>
+          <div class="closing-links">
+            <a class="cta cta-book" id="calDirectLink" href="https://cal.com/svanai/30min" target="_blank" rel="noopener">Open Cal.com directly</a>
+            <a class="pill" href="mailto:contact@svanai.com?subject=3D%20walkthrough%20for%20our%20project">Email contact@svanai.com</a>
+          </div>
+        </div>
+        <div class="cal-scheduler" data-testid="cal-scheduler">
+          <div class="cal-head">
+            <span>Schedule with svanAI</span>
+            <strong>30 minutes · Cal.com</strong>
+          </div>
+          <iframe id="calFrame" title="Book a 30-minute planview demo with svanAI" loading="lazy"></iframe>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <p>planview · true-to-plan 3D tours</p>
-      <p><a href="./work.html">Projects</a> · <a href="mailto:hello@svanai.com">hello@svanai.com</a></p>
+      <p><a href="./work.html">Projects</a> · <a href="mailto:contact@svanai.com">contact@svanai.com</a></p>
       <p class="fine">Artist's impressions built from published plans. Check all sizes with your architect before construction.</p>
     </footer>
 

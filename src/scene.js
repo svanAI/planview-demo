@@ -595,7 +595,7 @@ export function createTour3D({ container, spec, nav, onSelectRoom }) {
 // Walls and openings
 // ---------------------------------------------------------------------------
 
-function buildWalls(spec, defaultCeilingMm) {
+function buildWalls(spec, defaultCeilingMm, useMat = material, textures = null) {
   const horizontal = new Map(); // fixed y (mm) → intervals
   const vertical = new Map();
 
@@ -741,7 +741,11 @@ function buildWalls(spec, defaultCeilingMm) {
     const merged = mergeGeometries(solid, false);
     const mesh = new THREE.Mesh(
       merged,
-      new THREE.MeshStandardMaterial({ color: 0xf6f1e8, roughness: 0.95, metalness: 0 }),
+      useMat(0xf6f1e8, {
+        roughness: 0.94,
+        metalness: 0,
+        ...(textures?.plaster ? { map: textures.plaster } : {}),
+      }),
     );
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -752,12 +756,12 @@ function buildWalls(spec, defaultCeilingMm) {
     const merged = mergeGeometries(glass, false);
     const mesh = new THREE.Mesh(
       merged,
-      new THREE.MeshStandardMaterial({
-        color: 0xcfe2e6,
+      useMat(0xcfe2e6, {
         transparent: true,
-        opacity: 0.24,
-        roughness: 0.15,
-        metalness: 0.1,
+        opacity: 0.28,
+        roughness: 0.12,
+        metalness: 0.15,
+        envMapIntensity: 1.0,
         side: THREE.DoubleSide,
         depthWrite: false,
       }),
@@ -841,47 +845,148 @@ const FURNITURE = {
   metal: 0x8a8a82,
 };
 
-function furnishRoom(group, room, material) {
+function openingSpansForSpec(spec) {
+  const roomById = new Map((spec.rooms ?? []).map((room) => [room.id, room]));
+  const spans = [];
+  for (const opening of spec.openings ?? []) {
+    const room = roomById.get(opening.roomId);
+    if (!room) continue;
+    spans.push(wallSpanFor(room, opening.side, opening.offsetMm ?? 0, opening.widthMm ?? 0));
+  }
+  return spans;
+}
+
+/**
+ * Return a solid horizontal wall span `{ lx, width }` (meters, room-local) on
+ * `north` or `south` that avoids every window/door opening along that wall plane
+ * (from either side of a shared partition), or `null` when no clean run fits.
+ */
+function clearSlatPanelSpan(room, side, desiredWidthM, wallSpans, { minWidthM = 1.0, padM = 0.14 } = {}) {
+  if (side !== 'north' && side !== 'south') return null;
+  const fixedM = mmToMeters(side === 'north' ? room.rect.y : room.rect.y + room.rect.height);
+  const wM = mmToMeters(room.rect.width);
+  const minX = mmToMeters(room.rect.x) + 0.18;
+  const maxX = mmToMeters(room.rect.x) + wM - 0.18;
+  const centerX = mmToMeters(room.rect.x) + wM / 2;
+  const half = desiredWidthM / 2;
+  const wantA = Math.max(minX, centerX - half);
+  const wantB = Math.min(maxX, centerX + half);
+  if (wantB - wantA < minWidthM) return null;
+
+  let segments = [[wantA, wantB]];
+  for (const span of wallSpans) {
+    if (!span.horizontal) continue;
+    if (Math.abs(mmToMeters(span.fixed) - fixedM) > 0.22) continue;
+    const oA = mmToMeters(span.start) - padM;
+    const oB = mmToMeters(span.end) + padM;
+    const next = [];
+    for (const [a, b] of segments) {
+      if (oB <= a || oA >= b) {
+        next.push([a, b]);
+      } else {
+        if (oA - a >= minWidthM) next.push([a, oA]);
+        if (b - oB >= minWidthM) next.push([oB, b]);
+      }
+    }
+    segments = next;
+    if (!segments.length) return null;
+  }
+
+  let best = null;
+  let bestScore = -Infinity;
+  for (const [a, b] of segments) {
+    const segCenter = (a + b) / 2;
+    const score = (b - a) - Math.abs(segCenter - centerX) * 0.6;
+    if (score > bestScore) {
+      bestScore = score;
+      best = [a, b];
+    }
+  }
+  if (!best) return null;
+  return { lx: (best[0] + best[1]) / 2 - centerX, width: best[1] - best[0] };
+}
+
+function furnishRoom(furnitureGroup, room, useMat, { fixtureGroup = furnitureGroup, textures = null, lib = null, ceilingM = 2.85, lampMat = null, wallSpans = [] } = {}) {
   const { width, height } = room.rect;
   const w = mmToMeters(width);
   const d = mmToMeters(height);
   const cx = mmToMeters(room.rect.x + width / 2);
   const cz = mmToMeters(room.rect.y + height / 2);
 
-  const box = (color, lx, ly, lz, sx, sy, sz, { cast = true } = {}) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), material(color));
+  const addBox = (target, color, lx, ly, lz, sx, sy, sz, { cast = true, extra = {} } = {}) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), useMat(color, extra));
     mesh.position.set(cx + lx, ly, cz + lz);
     mesh.castShadow = cast;
     mesh.receiveShadow = true;
-    group.add(mesh);
+    target.add(mesh);
     return mesh;
   };
+  const addShadow = (target, lx, lz, sw, sd) => {
+    if (!lib?.contactShadow) return;
+    const decal = lib.contactShadow(sw, sd, 0.004);
+    decal.position.x = cx + lx;
+    decal.position.z = cz + lz;
+    target.add(decal);
+  };
+  const box = (color, lx, ly, lz, sx, sy, sz, opts) => addBox(furnitureGroup, color, lx, ly, lz, sx, sy, sz, opts);
+  const fixture = (color, lx, ly, lz, sx, sy, sz, opts) => addBox(fixtureGroup, color, lx, ly, lz, sx, sy, sz, opts);
 
   const inset = 0.18;
 
+  // Architectural ceiling downlight puck (subtle warm emissive disc for dusk)
+  if (lampMat && room.kind !== 'balcony') {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 12), lampMat);
+    disc.position.set(cx, Math.max(2.3, ceilingM - 0.18), cz);
+    fixtureGroup.add(disc);
+  }
+
   switch (room.kind) {
     case 'living': {
+      // Permanent architectural fluted wood slat feature wall & TV backing (clear of openings)
+      const tvPanelW = Math.min(2.2, w * 0.54);
+      const tvSlat = clearSlatPanelSpan(room, 'south', tvPanelW, wallSpans, { minWidthM: 1.05 });
+      const tvX = tvSlat ? tvSlat.lx : 0;
+      const tvScreenW = tvSlat ? Math.min(1.42, tvSlat.width * 0.78) : Math.min(1.42, w * 0.42);
+      if (textures?.slats && tvSlat) {
+        fixture(0xffffff, tvX, 1.32, d / 2 - inset + 0.08, tvSlat.width, 2.55, 0.04, {
+          cast: false,
+          extra: { map: textures.slats, roughness: 0.78 },
+        });
+      }
+      fixture(FURNITURE.dark, tvX, 1.24, d / 2 - inset - 0.02, tvScreenW, 0.76, 0.05);
+      // Movable living furniture
       const rugW = Math.min(w - 0.5, 3.0);
       const rugD = Math.min(d - 0.6, 2.0);
       box(FURNITURE.linenDark, 0, 0.01, 0.1, rugW, 0.02, rugD, { cast: false });
       const sofaW = Math.min(2.5, Math.max(1.4, w - 1.6));
       const sofaZ = -d / 2 + inset + 0.42;
+      addShadow(furnitureGroup, 0, sofaZ, sofaW + 0.2, 1.05);
       box(FURNITURE.linen, 0, 0.24, sofaZ, sofaW, 0.42, 0.85);
       box(FURNITURE.linenDark, 0, 0.52, sofaZ - 0.34, sofaW, 0.52, 0.16);
       box(FURNITURE.linenDark, -sofaW / 2 + 0.08, 0.42, sofaZ, 0.16, 0.32, 0.85);
       box(FURNITURE.linenDark, sofaW / 2 - 0.08, 0.42, sofaZ, 0.16, 0.32, 0.85);
-      box(FURNITURE.terracotta, -sofaW * 0.22, 0.2, sofaZ - 0.28, 0.42, 0.1, 0.42);
-      box(FURNITURE.teal, sofaW * 0.22, 0.2, sofaZ - 0.28, 0.42, 0.1, 0.42);
-      box(FURNITURE.wood, 0, 0.36, 0.34, Math.min(1.25, w * 0.4), 0.06, 0.62);
+      box(FURNITURE.terracotta, -sofaW * 0.22, 0.47, sofaZ - 0.18, 0.42, 0.14, 0.36);
+      box(FURNITURE.teal, sofaW * 0.22, 0.47, sofaZ - 0.18, 0.42, 0.14, 0.36);
+      const tblW = Math.min(1.25, w * 0.4);
+      addShadow(furnitureGroup, 0, 0.34, tblW + 0.2, 0.82);
+      box(FURNITURE.wood, 0, 0.36, 0.34, tblW, 0.06, 0.62, {
+        extra: textures?.wood ? { map: textures.wood, roughness: 0.62 } : {},
+      });
       box(FURNITURE.woodDark, 0, 0.18, 0.34, 0.08, 0.36, 0.5);
-      box(FURNITURE.woodDark, 0, 0.2, d / 2 - inset - 0.22, Math.min(1.6, w * 0.5), 0.4, 0.4);
-      box(FURNITURE.dark, 0, 0.95, d / 2 - inset - 0.05, Math.min(1.35, w * 0.42), 0.72, 0.06);
+      const mediaW = Math.min(1.6, w * 0.5);
+      addShadow(furnitureGroup, 0, d / 2 - inset - 0.22, mediaW + 0.15, 0.55);
+      box(FURNITURE.woodDark, 0, 0.2, d / 2 - inset - 0.22, mediaW, 0.4, 0.4, {
+        extra: textures?.wood ? { map: textures.wood, roughness: 0.7 } : {},
+      });
       break;
     }
     case 'dining': {
       const tableW = Math.min(1.6, w - 0.9);
       const tableD = Math.min(0.95, d - 0.9);
-      box(FURNITURE.wood, 0, 0.72, 0, tableW, 0.06, tableD);
+      addShadow(furnitureGroup, 0, 0, tableW + 0.9, tableD + 0.9);
+      box(FURNITURE.wood, 0, 0.72, 0, tableW, 0.06, tableD, {
+        extra: textures?.wood ? { map: textures.wood, roughness: 0.58 } : {},
+      });
       box(FURNITURE.woodDark, 0, 0.36, 0, 0.1, 0.7, tableD * 0.7);
       const chair = 0.42;
       for (const dx of [-tableW / 2 - 0.28, tableW / 2 + 0.28]) {
@@ -898,45 +1003,72 @@ function furnishRoom(group, room, material) {
       break;
     }
     case 'kitchen': {
+      // Built-in kitchen joinery remains visible when toggled Empty
       const run = Math.min(w - 0.3, 3.2);
-      box(FURNITURE.counter, 0, 0.45, -d / 2 + inset + 0.3, run, 0.9, 0.6);
-      box(FURNITURE.white, 0, 0.92, -d / 2 + inset + 0.3, run, 0.04, 0.62);
-      box(FURNITURE.counter, 0, 1.85, -d / 2 + inset + 0.18, run * 0.8, 0.7, 0.34);
-      box(FURNITURE.woodDark, 0, 1.42, -d / 2 + inset + 0.16, run * 0.72, 0.12, 0.3);
-      box(FURNITURE.dark, run * 0.28, 0.93, -d / 2 + inset + 0.3, 0.5, 0.02, 0.42);
-      box(FURNITURE.metal, run * 0.28, 0.925, -d / 2 + inset + 0.3, 0.46, 0.012, 0.38);
-      box(FURNITURE.metal, -run * 0.26, 0.94, -d / 2 + inset + 0.3, 0.5, 0.02, 0.4);
-      box(FURNITURE.counter, w / 2 - inset - 0.34, 0.9, d / 2 - inset - 0.42, 0.66, 1.8, 0.66);
+      const woodExtra = textures?.wood ? { map: textures.wood, roughness: 0.72 } : {};
+      fixture(FURNITURE.counter, 0, 0.45, -d / 2 + inset + 0.3, run, 0.9, 0.6, { extra: woodExtra });
+      fixture(FURNITURE.white, 0, 0.92, -d / 2 + inset + 0.3, run, 0.04, 0.62, { extra: { roughness: 0.35 } });
+      fixture(FURNITURE.counter, 0, 1.85, -d / 2 + inset + 0.18, run * 0.8, 0.7, 0.34, { extra: woodExtra });
+      fixture(FURNITURE.woodDark, 0, 1.42, -d / 2 + inset + 0.16, run * 0.72, 0.12, 0.3);
+      fixture(FURNITURE.dark, run * 0.28, 0.93, -d / 2 + inset + 0.3, 0.5, 0.02, 0.42);
+      fixture(FURNITURE.metal, run * 0.28, 0.925, -d / 2 + inset + 0.3, 0.46, 0.012, 0.38, { extra: { metalness: 0.7, roughness: 0.25 } });
+      fixture(FURNITURE.metal, -run * 0.26, 0.94, -d / 2 + inset + 0.3, 0.5, 0.02, 0.4, { extra: { metalness: 0.75, roughness: 0.22 } });
+      addShadow(furnitureGroup, w / 2 - inset - 0.34, d / 2 - inset - 0.42, 0.78, 0.78);
+      box(FURNITURE.counter, w / 2 - inset - 0.34, 0.9, d / 2 - inset - 0.42, 0.66, 1.8, 0.66, { extra: { roughness: 0.35, metalness: 0.25 } });
       break;
     }
     case 'bedroom': {
       const bedW = Math.min(1.66, w - 0.8);
       const bedL = Math.min(2.1, d - 0.7);
       const bedZ = -d / 2 + inset + 0.06;
-      box(FURNITURE.wood, 0, 0.3, bedZ + bedL / 2, bedW, 0.22, bedL);
+      // Permanent fluted slat headboard feature panel on bedroom wall (omit if wall has window/door opening behind bed)
+      const headSlat = clearSlatPanelSpan(room, 'north', Math.min(w - 0.4, bedW + 0.9), wallSpans, {
+        minWidthM: Math.min(w - 0.4, bedW + 0.15),
+      });
+      if (textures?.slats && headSlat && Math.abs(headSlat.lx) <= 0.25) {
+        fixture(0xffffff, headSlat.lx, 1.35, -d / 2 + 0.09, headSlat.width, 2.6, 0.035, {
+          cast: false,
+          extra: { map: textures.slats, roughness: 0.8 },
+        });
+      }
+      const wardrobeW = Math.min(1.6, Math.max(0.8, w - bedW - 1.0));
+      if (wardrobeW > 0.7) {
+        fixture(FURNITURE.woodDark, w / 2 - inset - 0.32, 1.1, 0.1, 0.62, 2.2, wardrobeW, {
+          extra: textures?.wood ? { map: textures.wood, roughness: 0.68 } : {},
+        });
+      }
+      // Movable bed & nightstands
+      addShadow(furnitureGroup, 0, bedZ + bedL / 2, bedW + 0.24, bedL + 0.24);
+      box(FURNITURE.wood, 0, 0.3, bedZ + bedL / 2, bedW, 0.22, bedL, {
+        extra: textures?.wood ? { map: textures.wood, roughness: 0.7 } : {},
+      });
       box(0xf6f2e9, 0, 0.44, bedZ + bedL / 2, bedW * 0.94, 0.16, bedL * 0.94);
       box(FURNITURE.linen, 0, 0.5, bedZ + bedL * 0.7, bedW * 0.94, 0.08, bedL * 0.32);
       box(0xf7f3ea, -bedW * 0.24, 0.56, bedZ + 0.42, bedW * 0.4, 0.1, 0.5);
       box(0xf7f3ea, bedW * 0.24, 0.56, bedZ + 0.42, bedW * 0.4, 0.1, 0.5);
       box(FURNITURE.woodDark, 0, 0.68, bedZ - 0.02, bedW + 0.1, 0.86, 0.08);
+      addShadow(furnitureGroup, -bedW / 2 - 0.24, bedZ + 0.28, 0.54, 0.54);
+      addShadow(furnitureGroup, bedW / 2 + 0.24, bedZ + 0.28, 0.54, 0.54);
       box(FURNITURE.wood, -bedW / 2 - 0.24, 0.28, bedZ + 0.28, 0.42, 0.56, 0.42);
       box(FURNITURE.wood, bedW / 2 + 0.24, 0.28, bedZ + 0.28, 0.42, 0.56, 0.42);
-      const wardrobeW = Math.min(1.6, Math.max(0.8, w - bedW - 1.0));
-      if (wardrobeW > 0.7) {
-        box(FURNITURE.woodDark, w / 2 - inset - 0.32, 1.1, 0.1, 0.62, 2.2, wardrobeW);
-      }
       break;
     }
     case 'bath': {
-      box(FURNITURE.white, 0, 0.44, -d / 2 + inset + 0.28, Math.min(0.9, w * 0.6), 0.18, 0.5);
-      box(FURNITURE.counter, 0, 0.7, -d / 2 + inset + 0.2, Math.min(0.8, w * 0.55), 0.12, 0.4);
-      box(FURNITURE.white, 0, 0.22, d / 2 - inset - 0.36, 0.4, 0.44, 0.62);
-      box(FURNITURE.metal, 0, 1.55, -d / 2 + inset + 0.02, Math.min(0.7, w * 0.5), 0.55, 0.04);
-      box(FURNITURE.teal, w / 2 - inset - 0.05, 1.0, 0, 0.04, 2.0, Math.min(1.1, d * 0.45));
-      box(FURNITURE.metal, w / 2 - inset - 0.1, 1.1, 0, 0.06, 0.06, Math.min(1.1, d * 0.45));
+      // Sanitaryware and glass partition are permanent fixtures
+      fixture(FURNITURE.white, 0, 0.44, -d / 2 + inset + 0.28, Math.min(0.9, w * 0.6), 0.18, 0.5, { extra: { roughness: 0.22 } });
+      fixture(FURNITURE.counter, 0, 0.7, -d / 2 + inset + 0.2, Math.min(0.8, w * 0.55), 0.12, 0.4);
+      fixture(FURNITURE.white, 0, 0.22, d / 2 - inset - 0.36, 0.4, 0.44, 0.62, { extra: { roughness: 0.2 } });
+      fixture(FURNITURE.metal, 0, 1.55, -d / 2 + inset + 0.02, Math.min(0.7, w * 0.5), 0.55, 0.04, { extra: { metalness: 0.75, roughness: 0.12 } });
+      fixture(0x88a9ad, w / 2 - inset - 0.05, 1.0, 0, 0.03, 2.0, Math.min(1.1, d * 0.45), {
+        cast: false,
+        extra: { transparent: true, opacity: 0.34, roughness: 0.1, metalness: 0.15 },
+      });
+      fixture(FURNITURE.metal, w / 2 - inset - 0.1, 1.1, 0, 0.06, 0.06, Math.min(1.1, d * 0.45), { extra: { metalness: 0.65, roughness: 0.28 } });
       break;
     }
     case 'balcony': {
+      addShadow(furnitureGroup, -w / 4, 0, 0.6, 0.6);
+      addShadow(furnitureGroup, w / 4, 0, 0.6, 0.6);
       box(FURNITURE.terracotta, -w / 4, 0.22, 0, 0.46, 0.44, 0.46);
       box(FURNITURE.terracotta, w / 4, 0.22, 0, 0.46, 0.44, 0.46);
       box(FURNITURE.plant, 0, 0.28, d / 2 - inset - 0.2, 0.34, 0.56, 0.34);
@@ -980,36 +1112,52 @@ const isCoarsePointer = () => window.matchMedia?.('(pointer: coarse)').matches ?
 
 /**
  * Build one Flat as a THREE.Group from its Flat Spec shape (rooms + openings).
- * Used by the project tower; the single-flat tour builds its own scene around
- * the same wall/opening/furnishing helpers.
+ * Separates architectural finishes/fixtures from movable `furnitureGroup` so
+ * buyers can toggle Furnished / Empty instantaneously without rebuilding geometry.
  * @param {{ rooms: any[], openings?: any[] }} flat
- * @param {{ ceilingMm?: number, furnishing?: boolean }} [options]
+ * @param {{ ceilingMm?: number, furnishing?: boolean, lib?: any, lampMat?: any }} [options]
  */
-export function buildFlatGroup(flat, { ceilingMm = 3000, furnishing = true } = {}) {
+export function buildFlatGroup(flat, { ceilingMm = 3000, furnishing = true, lib = null, lampMat = null } = {}) {
   const group = new THREE.Group();
+  const useMat = lib ? lib.mat : material;
+  const textures = lib?.textures ?? null;
+  const tileMaterials = [];
 
   for (const room of flat.rooms) {
     const { x, y, width, height } = room.rect;
     const geometry = new THREE.BoxGeometry(mmToMeters(width), 0.05, mmToMeters(height));
-    const mesh = new THREE.Mesh(
-      geometry,
-      material(FLOOR_COLOR_3D[room.kind] ?? 0xe6dcc9, { roughness: 1 }),
-    );
+    const isBedroom = room.kind === 'bedroom';
+    const isBalcony = room.kind === 'balcony';
+    const floorTex = isBedroom ? textures?.wood : isBalcony ? textures?.plaster : textures?.tile;
+    const floorMat = useMat(FLOOR_COLOR_3D[room.kind] ?? 0xe6dcc9, {
+      roughness: isBedroom ? 0.68 : 0.84,
+      ...(floorTex ? { map: floorTex } : {}),
+    });
+    if (!isBedroom && !isBalcony && floorTex) tileMaterials.push(floorMat);
+    const mesh = new THREE.Mesh(geometry, floorMat);
     mesh.position.set(mmToMeters(x + width / 2), -0.025, mmToMeters(y + height / 2));
     mesh.receiveShadow = true;
     group.add(mesh);
   }
 
   const spec = { rooms: flat.rooms, openings: flat.openings ?? [] };
-  const walls = buildWalls(spec, ceilingMm);
+  const walls = buildWalls(spec, ceilingMm, useMat, textures);
   for (const mesh of walls.meshes) group.add(mesh);
   const frames = buildWindowTrim(spec, ceilingMm);
   for (const mesh of frames) group.add(mesh);
 
-  if (furnishing) {
-    const furniture = new THREE.Group();
-    for (const room of flat.rooms) furnishRoom(furniture, room, material);
-    group.add(furniture);
+  const fixtures = new THREE.Group();
+  const furniture = new THREE.Group();
+  furniture.userData.movable = true;
+  const ceilingM = mmToMeters(ceilingMm);
+  const wallSpans = openingSpansForSpec(spec);
+  for (const room of flat.rooms) {
+    furnishRoom(furniture, room, useMat, { fixtureGroup: fixtures, textures, lib, ceilingM, lampMat, wallSpans });
   }
+  furniture.visible = furnishing;
+  group.add(fixtures);
+  group.add(furniture);
+  group.userData.furnitureGroup = furniture;
+  group.userData.tileMaterials = tileMaterials;
   return group;
 }

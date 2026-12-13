@@ -1,7 +1,17 @@
-// Project tour entry: still-first poster, then the tower scene; floor rail,
-// modes, flats sheet, details, deep links and the 2D fallback.
+// Project tour entry: still-first poster, pre-warmed Three.js, mode/HUD orchestration,
+// 3D flat pins, sunrise-to-dusk solar scrubber, eye-level Room & Minimap Walk,
+// focus-trapped sheets, and 2D fallback.
 
 import { parseProjectShell, parseFlatPayload, formatFtIn, mmToMeters } from '@planview/spec';
+import {
+  compassLabel,
+  formatSolarTime,
+  solarEnvironment,
+  solarLabel,
+  SUN_DAY_MINUTES,
+  SUN_EVENING_MINUTES,
+} from './solar.js';
+import { whatsappUrl } from './booking.js';
 import { clamp } from './util.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,11 +29,28 @@ const els = {
   posterFine: $('posterFine'),
   openBtn: $('openBtn'),
   tourLayer: $('tourLayer'),
+  flatPins: $('flatPins'),
   planLayer: $('planLayer'),
   loading: $('loading3d'),
-  floorRail: $('floorRail'),
+  hudCompassScale: $('hudCompassScale'),
   compassChip: $('compassChip'),
+  compassArrow: $('compassArrow'),
+  scaleLine: $('scaleLine'),
+  scaleLabel: $('scaleLabel'),
+  sunHud: $('sunHud'),
+  sunToggle: $('sunToggle'),
+  sunLabel: $('sunLabel'),
+  sunPopover: $('sunPopover'),
+  sunRange: $('sunRange'),
+  sunTimeReadout: $('sunTimeReadout'),
+  sunBearingReadout: $('sunBearingReadout'),
+  walkMinimap: $('walkMinimap'),
+  minimapSvg: $('minimapSvg'),
+  walkStick: $('walkStick'),
+  walkStickKnob: $('walkStickKnob'),
+  floorRail: $('floorRail'),
   hint: $('hint'),
+  hintText: $('hintText'),
   modeToolbar: $('modeToolbar'),
   flatBar: $('flatBar'),
   flatName: $('flatName'),
@@ -32,8 +59,8 @@ const els = {
   nextFlat: $('nextFlat'),
   allFlats: $('allFlatsBtn'),
   buildingBtn: $('buildingBtn'),
-  sunToggle: $('sunToggle'),
-  sunLabel: $('sunLabel'),
+  furnishBtn: $('furnishBtn'),
+  exitWalkBtn: $('exitWalkBtn'),
   roomChips: $('roomChips'),
   flatsSheet: $('flatsSheet'),
   flatsSub: $('flatsSub'),
@@ -54,34 +81,46 @@ const els = {
 const params = new URLSearchParams(window.location.search);
 const slug = params.get('project') || 'srk-river-front';
 
+function initialSunState() {
+  const raw = params.get('sun');
+  if (raw === 'evening') return { sun: 'evening', sunMinutes: SUN_EVENING_MINUTES };
+  const num = Number(raw);
+  if (raw && Number.isFinite(num) && num >= 390 && num <= 1170) {
+    return { sun: String(Math.round(num)), sunMinutes: Math.round(num) };
+  }
+  return { sun: 'day', sunMinutes: SUN_DAY_MINUTES };
+}
+
+const initSun = initialSunState();
 const state = {
   project: null,
   mode: 'building',
   floor: 0,
   flatId: null,
   roomId: null,
-  sun: params.get('sun') === 'evening' ? 'evening' : 'day',
+  sun: initSun.sun,
+  sunMinutes: initSun.sunMinutes,
+  furnished: true,
   opened: false,
   scene: null,
   flatsLoaded: new Map(),
   floorFlats: null,
 };
 
+let lastWalkKey = '';
+
 init().catch(showFatal);
 
 async function init() {
-  // The shell is the project manifest: facts, tower, plate and flat summaries.
-  // Room payloads are separate files fetched only when a view needs them.
   const response = await fetch(new URL(`../data/projects/${encodeURIComponent(slug)}/shell.json`, import.meta.url), { cache: 'no-store' });
   if (!response.ok) throw new Error(`The project could not be loaded (server said ${response.status}).`);
   state.project = parseProjectShell(await response.text());
   const project = state.project;
 
-  // Deep link state (floor is 1-based in the URL).
   const urlFloor = Number(params.get('floor'));
   if (Number.isInteger(urlFloor) && urlFloor >= 1 && urlFloor <= project.tower.floors) state.floor = urlFloor - 1;
   const urlFlat = params.get('flat');
-  if (urlFlat && project.flats.some((flat) => flat.id === urlFlat)) state.flatId = urlFlat;
+  if (urlFlat && project.flats.some((flatItem) => flatItem.id === urlFlat)) state.flatId = urlFlat;
   if (!state.flatId) state.flatId = project.tower.flatsPerFloor[0];
   state.pendingRoom = params.get('room') || null;
 
@@ -90,7 +129,7 @@ async function init() {
   paintFloorRail();
   paintDetailsFacts();
   paintNearby();
-  if (state.sun === 'evening') setSunUI(true);
+  syncSunUI(state.sunMinutes);
 
   els.openBtn.addEventListener('click', open3D);
   els.openBtn.disabled = false;
@@ -98,17 +137,44 @@ async function init() {
     openDetails().catch(showFatal);
   });
   els.shareBtn.addEventListener('click', share);
+
+  // Continuous sunrise-to-dusk solar HUD
   els.sunToggle.addEventListener('click', () => {
-    state.sun = state.sun === 'day' ? 'evening' : 'day';
-    setSunUI(state.sun === 'evening');
-    state.scene?.setSun(state.sun);
-    if (!state.scene) paintPlanSVG();
+    const opening = els.sunPopover.hidden;
+    els.sunPopover.hidden = !opening;
+    els.sunToggle.setAttribute('aria-expanded', String(opening));
+  });
+  els.sunRange.addEventListener('input', () => {
+    applySolarMinutes(Number(els.sunRange.value), { immediate: false });
+  });
+  els.sunRange.addEventListener('change', () => {
+    applySolarMinutes(Number(els.sunRange.value), { immediate: true });
     syncUrl();
   });
+  for (const presetBtn of document.querySelectorAll('.sun-preset')) {
+    presetBtn.addEventListener('click', () => {
+      applySolarMinutes(Number(presetBtn.dataset.minutes), { immediate: true });
+      syncUrl();
+    });
+  }
+  document.addEventListener('pointerdown', (event) => {
+    if (!els.sunPopover.hidden && !els.sunHud.contains(event.target)) {
+      els.sunPopover.hidden = true;
+      els.sunToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   els.prevFlat.addEventListener('click', () => stepFlat(-1));
   els.nextFlat.addEventListener('click', () => stepFlat(1));
   els.allFlats.addEventListener('click', () => openFlats());
   els.buildingBtn.addEventListener('click', () => setMode('building'));
+  els.exitWalkBtn.addEventListener('click', () => setMode('flat'));
+  els.furnishBtn.addEventListener('click', () => {
+    state.furnished = !state.furnished;
+    paintFurnishBtn();
+    state.scene?.setFurnished(state.furnished);
+  });
+
   els.modeToolbar.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-mode]');
     if (!button) return;
@@ -122,6 +188,9 @@ async function init() {
     paintRoomChips();
     syncUrl();
   });
+
+  bindWalkStick();
+
   for (const closer of document.querySelectorAll('[data-close]')) {
     closer.addEventListener('click', () => {
       const id = closer.dataset.close;
@@ -132,8 +201,14 @@ async function init() {
   }
   els.retryBtn.addEventListener('click', () => window.location.reload());
   window.addEventListener('resize', syncStageInset);
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (!els.sunPopover.hidden) {
+        els.sunPopover.hidden = true;
+        els.sunToggle.setAttribute('aria-expanded', 'false');
+        return;
+      }
       for (const id of ['flatsSheet', 'nearbySheet', 'detailsSheet']) {
         if (!$(id).hidden) closeSheet(id);
       }
@@ -156,6 +231,13 @@ async function init() {
     }
   });
 
+  // Warm the Three.js scene module silently during idle time while viewing poster
+  // (never instantiates WebGL or fetches flat JSON until the buyer taps Open in 3D).
+  if (!navigator.connection?.saveData) {
+    const prewarm = () => { void import('./project-scene.js'); };
+    if (window.requestIdleCallback) window.requestIdleCallback(prewarm, { timeout: 1800 });
+    else window.setTimeout(prewarm, 900);
+  }
 }
 
 function flat() {
@@ -164,10 +246,6 @@ function flat() {
 
 // ---------- streaming ----------
 
-/**
- * Fetch one flat's room payload and merge it into the shell summary.
- * Cached; a flat is fetched at most once.
- */
 async function ensureFlat(flatId) {
   const summary = state.project.flats.find((item) => item.id === flatId);
   if (!summary) throw new Error(`The flat "${flatId}" is not part of this project.`);
@@ -178,8 +256,6 @@ async function ensureFlat(flatId) {
     .then(async (response) => {
       if (!response.ok) throw new Error(`Flat ${flatId} could not be loaded (server said ${response.status}).`);
       const payload = parseFlatPayload(await response.text(), state.project);
-      // Merge in place: the scene and every cached reference keep pointing at
-      // the same summary object.
       Object.assign(summary, payload);
       state.flatsLoaded.set(flatId, summary);
       return summary;
@@ -192,11 +268,6 @@ async function ensureFlat(flatId) {
   return request;
 }
 
-/**
- * Fetch every flat type used on a typical floor. The Project Spec repeats the
- * same flat types on each floor, so this is the floor payload — requested once,
- * and only when a view actually shows interiors.
- */
 function ensureFloorFlats() {
   if (state.floorFlats) return state.floorFlats;
   state.floorFlats = Promise.all(state.project.tower.flatsPerFloor.map((id) => ensureFlat(id)))
@@ -219,7 +290,7 @@ function paintProject() {
   els.posterMeta.textContent = `${project.project.developer} · ${project.project.area} · ${project.tower.floors} floors · ${project.project.status}`;
   els.posterFine.textContent = `${project.project.planStatus ?? 'True-to-plan 3D tour'}. ${project.project.description} Room sizes from the brochure; furniture indicative.`;
   const visit = `Hi, I'd like to book a visit at ${project.project.name}. I opened the tour: ${shareUrl()}`;
-  els.errorWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(visit)}`;
+  els.errorWhatsapp.href = whatsappUrl(visit);
 }
 
 function paintPoster() {
@@ -302,11 +373,18 @@ function paintPoster() {
   photo.src = posterUrl;
 }
 
+function scrollActiveFloorIntoView() {
+  const rail = els.floorRail;
+  if (!rail || rail.hidden) return;
+  const active = rail.querySelector('[aria-pressed="true"]');
+  if (active) {
+    rail.scrollTop = Math.max(0, active.offsetTop - rail.clientHeight / 2 + active.clientHeight / 2);
+  }
+}
+
 function paintFloorRail() {
   const project = state.project;
   els.floorRail.replaceChildren();
-  // The Project Spec models real floors only; there is no separate terrace or
-  // ground level, so the rail must not invent T/G aliases.
   for (let floor = project.tower.floors; floor >= 1; floor -= 1) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -316,6 +394,7 @@ function paintFloorRail() {
     button.addEventListener('click', () => setFloor(floor - 1));
     els.floorRail.append(button);
   }
+  requestAnimationFrame(scrollActiveFloorIntoView);
 }
 
 function paintDetailsFacts() {
@@ -420,21 +499,25 @@ function paintNearby() {
 }
 
 function syncStageInset() {
-  // Reserve the space the flat bar and mode toolbar occupy, so the camera
-  // frames the visible stage instead of hiding the model's base behind them.
   const bar = els.flatBar.hidden ? 0 : els.flatBar.offsetHeight + 10;
   const toolbar = els.modeToolbar.hidden ? 0 : els.modeToolbar.offsetHeight + 14;
   document.documentElement.style.setProperty('--tour-bottom-inset', `${bar + toolbar + 10}px`);
 }
 
+function paintFurnishBtn() {
+  els.furnishBtn.setAttribute('aria-pressed', String(state.furnished));
+  els.furnishBtn.textContent = state.furnished ? 'Furnished' : 'Empty';
+}
+
 function paintFlatBar() {
-  const project = state.project;
   const flatItem = flat();
   if (!flatItem) return;
   const hideForMode = state.mode === 'building' || state.mode === 'explode' || state.mode === 'nearby';
   els.flatBar.hidden = hideForMode || (!state.opened && hasWebGL2());
   els.flatName.textContent = `${flatItem.name} · Floor ${state.floor + 1}`;
   els.flatMeta.textContent = `${flatItem.type} · ${flatItem.areaSqft ?? '—'} sq ft · ${flatItem.facing ?? ''} facing`;
+  els.exitWalkBtn.hidden = state.mode !== 'walk';
+  paintFurnishBtn();
   paintRoomChips();
   syncStageInset();
 }
@@ -498,10 +581,10 @@ async function selectFlat(flatId, floor) {
     toast(error.message);
     return;
   }
+  state.mode = 'flat';
   state.scene?.showFloor(floor);
   state.scene?.setFlat(flatId);
   state.scene?.setMode('flat');
-  state.mode = 'flat';
   paintFloorRail();
   paintFlatBar();
   paintModeToolbar();
@@ -520,9 +603,9 @@ async function setFloor(floor) {
     return;
   }
   if (state.scene) {
+    state.mode = 'one-floor';
     state.scene.showFloor(state.floor);
     state.scene.setMode('one-floor');
-    state.mode = 'one-floor';
   } else {
     paintPlanSVG();
   }
@@ -533,8 +616,7 @@ async function setFloor(floor) {
 }
 
 function stepFlat(direction) {
-  const project = state.project;
-  const ids = project.tower.flatsPerFloor;
+  const ids = state.project.tower.flatsPerFloor;
   const index = ids.indexOf(state.flatId);
   const next = (index + direction + ids.length) % ids.length;
   selectFlat(ids[next], state.floor);
@@ -558,9 +640,6 @@ async function setMode(mode) {
     try {
       await ensureFloorFlats();
       if (mode === 'flat' || mode === 'walk') await ensureFlat(state.flatId);
-      // First entry into an interior view: build only the active flat so the
-      // flat bar responds immediately; the neighbours follow on the next idle
-      // turn, after the camera has started moving.
       state.scene?.refreshActiveOnly?.(state.flatId);
       const scene = state.scene;
       window.setTimeout(() => scene?.refresh?.(), 260);
@@ -572,28 +651,44 @@ async function setMode(mode) {
   state.mode = mode;
   closeSheet('nearbySheet');
   closeSheet('flatsSheet');
+
+  const isWalk = mode === 'walk';
+  els.floorRail.hidden = isWalk || !state.opened;
+  if (!els.floorRail.hidden) requestAnimationFrame(scrollActiveFloorIntoView);
+  els.sunHud.classList.toggle('walk-dock', isWalk);
+  els.walkMinimap.hidden = !isWalk;
+  els.walkStick.hidden = !isWalk;
+
   if (mode === 'building') {
     state.scene?.setMode('building');
     els.flatBar.hidden = true;
+    els.flatPins.hidden = true;
+    els.hint.hidden = true;
   } else if (mode === 'one-floor') {
     state.scene?.setMode('one-floor');
     state.scene?.showFloor(state.floor);
     els.flatBar.hidden = false;
+    els.flatPins.hidden = false;
+    els.hint.hidden = true;
     paintFlatBar();
   } else if (mode === 'explode') {
     state.scene?.setMode('explode');
     els.flatBar.hidden = true;
+    els.flatPins.hidden = true;
+    els.hint.hidden = true;
   } else if (mode === 'flat') {
-    state.scene?.setMode('flat');
     state.scene?.setFlat(state.flatId);
+    state.scene?.setMode('flat');
     els.flatBar.hidden = false;
+    els.flatPins.hidden = true;
+    els.hint.hidden = true;
     paintFlatBar();
   } else if (mode === 'walk') {
+    state.scene?.setFlat(state.flatId, { preserveWalk: true });
     state.scene?.setMode('walk');
-    state.scene?.setFlat(state.flatId);
     els.flatBar.hidden = false;
-    els.hint.hidden = false;
-    els.hint.textContent = 'W A S D to walk · drag to look · Reset to leave';
+    els.flatPins.hidden = true;
+    els.hint.hidden = true;
     paintFlatBar();
   }
   paintModeToolbar();
@@ -608,12 +703,202 @@ function paintModeToolbar() {
   }
 }
 
-function setSunUI(evening) {
-  els.sunToggle.setAttribute('aria-pressed', String(evening));
-  els.sunLabel.textContent = evening ? 'Evening' : 'Daylight';
+function syncSunUI(minutes) {
+  const northDeg = state.project?.focus?.northDeg ?? 0;
+  const env = solarEnvironment(minutes, northDeg);
+  const label = solarLabel(minutes);
+  state.sunMinutes = Math.round(minutes);
+  state.sun = Math.abs(state.sunMinutes - SUN_DAY_MINUTES) <= 5
+    ? 'day'
+    : Math.abs(state.sunMinutes - SUN_EVENING_MINUTES) <= 5
+      ? 'evening'
+      : String(state.sunMinutes);
+  els.sunLabel.textContent = label;
+  els.sunToggle.setAttribute('aria-pressed', String(state.sun !== 'day'));
+  els.sunRange.value = String(state.sunMinutes);
+  els.sunTimeReadout.textContent = env.timeText;
+  els.sunBearingReadout.textContent = `${label} · ${Math.round(env.azDeg)}° ${compassLabel(env.azDeg)}`;
+  for (const presetBtn of document.querySelectorAll('.sun-preset')) {
+    const m = Number(presetBtn.dataset.minutes);
+    presetBtn.setAttribute('aria-pressed', String(Math.abs(state.sunMinutes - m) <= 10));
+  }
 }
 
-// ---------- 3D ----------
+function applySolarMinutes(minutes, { immediate = false } = {}) {
+  syncSunUI(minutes);
+  state.scene?.setSolarMinutes(minutes, { immediate });
+  if (!state.scene) paintPlanSVG();
+}
+
+// ---------- Dynamic HUD, Flat Pins, Walk Minimap & Stick ----------
+
+function handleHudUpdate({ compassDeg, scaleMeters, scalePx, flatPins }) {
+  els.compassArrow.style.transform = `rotate(${-compassDeg.toFixed(1)}deg)`;
+  els.scaleLine.style.width = `${clamp(scalePx, 36, 120)}px`;
+  els.scaleLabel.textContent = `${scaleMeters} m`;
+
+  if (state.mode !== 'one-floor' || !flatPins?.length) {
+    els.flatPins.hidden = true;
+    return;
+  }
+  els.flatPins.hidden = false;
+  const existing = new Map([...els.flatPins.children].map((n) => [n.dataset.flatId, n]));
+  const nextChildren = [];
+  for (const pin of flatPins) {
+    const flatItem = state.project.flats.find((f) => f.id === pin.id);
+    if (!flatItem || !pin.visible) continue;
+    let btn = existing.get(pin.id);
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flat-pin';
+      btn.dataset.flatId = pin.id;
+      const numMatch = /\bFlat\s+([A-Za-z0-9]+)/i.exec(flatItem.name);
+      const badge = document.createElement('span');
+      badge.className = 'flat-pin-badge';
+      badge.textContent = numMatch ? numMatch[1] : flatItem.name.slice(0, 2);
+      const text = document.createElement('span');
+      text.textContent = flatItem.type;
+      const meta = document.createElement('span');
+      meta.className = 'flat-pin-meta';
+      meta.textContent = flatItem.areaSqft ? `${flatItem.areaSqft} sq ft` : '';
+      btn.append(badge, text, meta);
+      btn.addEventListener('click', () => selectFlat(pin.id, state.floor));
+    }
+    btn.setAttribute('aria-pressed', String(pin.active));
+    btn.style.transform = `translate(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px) translate(-50%, -100%)`;
+    nextChildren.push(btn);
+  }
+  els.flatPins.replaceChildren(...nextChildren);
+}
+
+function handleWalkUpdate(walkState) {
+  if (!walkState) {
+    els.walkMinimap.hidden = true;
+    lastWalkKey = '';
+    return;
+  }
+  els.walkMinimap.hidden = false;
+  if (walkState.roomId && walkState.roomId !== state.roomId) {
+    state.roomId = walkState.roomId;
+    paintRoomChips();
+  }
+
+  const { grid, rooms, furnished, lx, lz, yaw } = walkState;
+  if (!grid) return;
+
+  const key = `${state.flatId}:${furnished}:${rooms.length}`;
+  if (key !== lastWalkKey) {
+    lastWalkKey = key;
+    const svg = els.minimapSvg;
+    const pad = 0.3;
+    const vx = grid.minX - pad;
+    const vz = grid.minZ - pad;
+    const vw = grid.maxX - grid.minX + pad * 2;
+    const vh = grid.maxZ - grid.minZ + pad * 2;
+    svg.setAttribute('viewBox', `${vx.toFixed(2)} ${vz.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+    svg.replaceChildren();
+
+    for (const room of rooms) {
+      const r = document.createElementNS(SVG_NS, 'rect');
+      r.setAttribute('x', mmToMeters(room.rect.x).toFixed(2));
+      r.setAttribute('y', mmToMeters(room.rect.y).toFixed(2));
+      r.setAttribute('width', mmToMeters(room.rect.width).toFixed(2));
+      r.setAttribute('height', mmToMeters(room.rect.height).toFixed(2));
+      r.setAttribute('data-minimap-room', room.id);
+      r.setAttribute('class', `minimap-room${room.id === walkState.roomId ? ' active' : ''}`);
+      r.addEventListener('click', () => {
+        state.roomId = room.id;
+        state.scene?.setRoom(room.id);
+        paintRoomChips();
+        syncUrl();
+      });
+      svg.append(r);
+    }
+    for (const fb of grid.furnBoxes) {
+      if (!fb.fixed && !furnished) continue;
+      const fr = document.createElementNS(SVG_NS, 'rect');
+      fr.setAttribute('x', fb.minX.toFixed(2));
+      fr.setAttribute('y', fb.minZ.toFixed(2));
+      fr.setAttribute('width', (fb.maxX - fb.minX).toFixed(2));
+      fr.setAttribute('height', (fb.maxZ - fb.minZ).toFixed(2));
+      fr.setAttribute('class', 'minimap-furn');
+      svg.append(fr);
+    }
+    for (const wall of grid.walls) {
+      const wr = document.createElementNS(SVG_NS, 'rect');
+      wr.setAttribute('x', wall.minX.toFixed(2));
+      wr.setAttribute('y', wall.minZ.toFixed(2));
+      wr.setAttribute('width', Math.max(0.06, wall.maxX - wall.minX).toFixed(2));
+      wr.setAttribute('height', Math.max(0.06, wall.maxZ - wall.minZ).toFixed(2));
+      wr.setAttribute('class', 'minimap-wall');
+      svg.append(wr);
+    }
+
+    const agent = document.createElementNS(SVG_NS, 'g');
+    agent.setAttribute('id', 'minimapAgent');
+    const cone = document.createElementNS(SVG_NS, 'path');
+    cone.setAttribute('d', 'M0 0 L-0.95 1.7 A1.95 1.95 0 0 1 0.95 1.7 Z');
+    cone.setAttribute('class', 'minimap-fov');
+    const dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('r', '0.24');
+    dot.setAttribute('class', 'minimap-dot');
+    agent.append(cone, dot);
+    svg.append(agent);
+  }
+
+  for (const r of els.minimapSvg.querySelectorAll('[data-minimap-room]')) {
+    r.classList.toggle('active', r.getAttribute('data-minimap-room') === walkState.roomId);
+  }
+  const agent = $('minimapAgent');
+  if (agent) {
+    const deg = -(yaw * 180) / Math.PI;
+    agent.setAttribute('transform', `translate(${lx.toFixed(2)} ${lz.toFixed(2)}) rotate(${deg.toFixed(1)})`);
+  }
+}
+
+function bindWalkStick() {
+  const pad = els.walkStick;
+  const knob = els.walkStickKnob;
+  let activePointer = null;
+  const maxR = 32;
+
+  const updateStick = (clientX, clientY) => {
+    const rect = pad.getBoundingClientRect();
+    let dx = (clientX - (rect.left + rect.width / 2)) / maxR;
+    let dy = -(clientY - (rect.top + rect.height / 2)) / maxR;
+    const len = Math.hypot(dx, dy);
+    if (len > 1) { dx /= len; dy /= len; }
+    const x = Math.abs(dx) < 0.14 ? 0 : dx;
+    const y = Math.abs(dy) < 0.14 ? 0 : dy;
+    knob.style.transform = `translate(${(x * maxR).toFixed(1)}px, ${(-y * maxR).toFixed(1)}px)`;
+    state.scene?.setStick(x, y);
+  };
+
+  const resetStick = () => {
+    activePointer = null;
+    knob.style.transform = 'translate(0px, 0px)';
+    state.scene?.setStick(0, 0);
+  };
+
+  pad.addEventListener('pointerdown', (event) => {
+    event.stopPropagation();
+    activePointer = event.pointerId;
+    pad.setPointerCapture(event.pointerId);
+    updateStick(event.clientX, event.clientY);
+  });
+  pad.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== activePointer) return;
+    event.stopPropagation();
+    updateStick(event.clientX, event.clientY);
+  });
+  pad.addEventListener('pointerup', (event) => {
+    if (event.pointerId === activePointer) resetStick();
+  });
+  pad.addEventListener('pointercancel', resetStick);
+}
+
+// ---------- 3D Boot & 2D Fallback ----------
 
 async function open3D() {
   if (state.opened) return;
@@ -622,8 +907,6 @@ async function open3D() {
     return;
   }
   els.loading.hidden = false;
-  // The stage must be visible before the renderer measures it, or the first
-  // camera framing is computed against a 1:1 viewport.
   els.poster.hidden = true;
   els.tourLayer.hidden = false;
   els.tourLayer.classList.add('ready');
@@ -634,16 +917,19 @@ async function open3D() {
       project: state.project,
       state,
       onFlatPick: (flatId, floor) => selectFlat(flatId, floor),
+      onHudUpdate: handleHudUpdate,
+      onWalkUpdate: handleWalkUpdate,
     });
-    state.scene.setSun(state.sun);
+    state.scene.setSolarMinutes(state.sunMinutes, { immediate: true });
     state.opened = true;
     els.poster.hidden = true;
     els.tourLayer.hidden = false;
     els.floorRail.hidden = false;
-    els.compassChip.hidden = false;
+    els.hudCompassScale.hidden = false;
+    els.sunHud.hidden = false;
     els.modeToolbar.hidden = false;
-    els.flatBar.hidden = false;
     els.loading.hidden = true;
+
     if (params.get('flat') || params.get('room') || params.get('floor')) {
       await ensureFloorFlats();
       await ensureFlat(state.flatId);
@@ -651,14 +937,16 @@ async function open3D() {
         state.roomId = state.pendingRoom;
       }
       state.pendingRoom = null;
-      state.scene.showFloor(state.floor);
-      state.scene.setMode('flat');
-      state.scene.setFlat(state.flatId);
-      if (state.roomId) state.scene.setRoom(state.roomId);
       state.mode = 'flat';
+      state.scene.showFloor(state.floor);
+      state.scene.setFlat(state.flatId);
+      state.scene.setMode('flat');
+      if (state.roomId) state.scene.setRoom(state.roomId);
+      els.flatBar.hidden = false;
     } else {
-      state.scene.setMode('building');
       state.mode = 'building';
+      state.scene.setMode('building');
+      els.flatBar.hidden = true;
     }
     paintFloorRail();
     paintFlatBar();
@@ -674,11 +962,8 @@ async function open3D() {
 
 async function enter2D(message) {
   state.opened = true;
-  // Never leave a hidden 3D scene driving state behind the static plan.
   state.scene?.dispose?.();
   state.scene = null;
-  // The static plan is a one-floor view: the flat bar and room chips stay
-  // reachable, while the 3D-only modes are hidden.
   state.mode = 'one-floor';
   els.loading.hidden = true;
   els.poster.hidden = true;
@@ -688,7 +973,8 @@ async function enter2D(message) {
   els.floorRail.hidden = false;
   els.modeToolbar.hidden = true;
   els.flatBar.hidden = false;
-  // The plan has no light model; hide the sun control rather than fake it.
+  els.hudCompassScale.hidden = true;
+  els.sunHud.hidden = true;
   els.sunToggle.hidden = true;
   try {
     await ensureFloorFlats();
@@ -833,8 +1119,6 @@ async function share() {
   }
 }
 
-// ---------- sheets (focus-trapped dialogs) ----------
-
 let sheetReturnFocus = null;
 
 function openSheet(id) {
@@ -865,8 +1149,8 @@ function showHintOnce() {
   if (seen) return;
   els.hint.hidden = false;
   window.setTimeout(() => {
-    if (state.mode !== 'walk') els.hint.hidden = true;
-  }, 5000);
+    els.hint.hidden = true;
+  }, 4500);
 }
 
 let toastTimer = 0;
@@ -884,7 +1168,5 @@ function showFatal(error) {
   els.errorMessage.textContent = `${error?.message || 'Something interrupted the project data.'} Nothing about this project has been changed.`;
   els.errorScreen.hidden = false;
   els.loading.hidden = true;
-  els.errorWhatsapp.href = 'https://wa.me/?text=' + encodeURIComponent('Hi, I could not open the project tour. Could you send the floor plan?');
+  els.errorWhatsapp.href = whatsappUrl('Hi, I could not open the project tour. Could you send the floor plan?');
 }
-
-void mmToMeters;

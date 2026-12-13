@@ -1,6 +1,8 @@
 // Work page: the 10 researched projects plus the Pristinia demo, with honest
 // plan status from the registry.
 
+import { whatsappUrl } from './booking.js';
+
 const dataUrl = (path) => new URL(`../${path.replace(/^\/+/, '')}`, import.meta.url).href;
 
 const IMAGES = {
@@ -89,7 +91,7 @@ async function main() {
     dev.textContent = `${item.developer} · ${item.status}`;
     const facts = document.createElement('ul');
     facts.className = 'project-facts';
-    for (const fact of [item.type, item.planStatus]) {
+    for (const fact of [item.type, item.tour ? 'Eye-level walk' : 'Awaiting sized plan']) {
       const li = document.createElement('li');
       li.textContent = fact;
       facts.append(li);
@@ -111,7 +113,7 @@ async function main() {
     } else {
       const ask = document.createElement('a');
       ask.className = 'pill';
-      ask.href = `https://wa.me/?text=${encodeURIComponent(`Hi planview, can you share the floor plan and tour for ${item.name} (${item.area})?`)}`;
+      ask.href = whatsappUrl(`Hi planview, can you share the floor plan and tour for ${item.name} (${item.area})?`);
       ask.target = '_blank';
       ask.rel = 'noopener';
       ask.textContent = 'Ask for this plan';
